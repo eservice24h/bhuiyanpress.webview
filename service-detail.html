@@ -23,24 +23,32 @@
     }
   </script>
   <link rel="stylesheet" href="theme.css">
-
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
   <div id="site-header"></div>
 
   <main class="flex-1 site-container py-10">
-    <a href="services.html" class="inline-flex items-center gap-2 text-sm font-semibold text-royal-600 hover:text-royal-700 mb-6">
-      <i class="fa-solid fa-arrow-left"></i> সব সেবায় ফিরে যান
-    </a>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+      <div>
+        <span class="text-royal-600 font-bold text-xs uppercase tracking-wider">সার্ভিস বিস্তারিত</span>
+        <h1 id="pageServiceTitle" class="text-2xl sm:text-3xl font-bold text-navy-900">সার্ভিস তথ্য</h1>
+      </div>
+      <a href="services.html" class="inline-flex items-center gap-2 text-sm font-semibold text-royal-600 hover:text-royal-700">
+        <i class="fa-solid fa-arrow-left"></i> সব সেবায় ফিরে যান
+      </a>
+    </div>
 
     <div id="detailContainer" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8"></div>
   </main>
 
+  <!-- অর্ডার রিকোয়েস্ট মোডাল -->
   <div id="orderModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden fade-in">
       <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
-        <h3 class="font-bold text-lg">অর্ডার রিকোয়েস্ট</h3>
-        <button type="button" id="closeOrderModalBtn" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <h2 class="font-bold text-lg">অর্ডার রিকোয়েস্ট</h2>
+        <button type="button" id="closeOrderModalBtn" class="text-slate-300 hover:text-white" aria-label="বন্ধ করুন">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
       </div>
       <form id="orderRequestForm" class="p-6 space-y-3 text-sm">
         <div>
@@ -63,7 +71,9 @@
           <label class="block text-xs font-bold text-slate-700 mb-1">ঠিকানা / নোট</label>
           <textarea id="reqNote" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-slate-300"></textarea>
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-bold">অর্ডার সাবমিট করুন</button>
+        <button type="submit" class="w-full py-3 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-bold">
+          অর্ডার সাবমিট করুন
+        </button>
       </form>
     </div>
   </div>
@@ -73,38 +83,68 @@
   <script src="shell.js"></script>
   <script>
     let currentService = null;
-    document.addEventListener('DOMContentLoaded', () => {
-      renderShellHeader('services');
-      renderShellFooter();
+    let currentImgs = [];
+    let currentPrices = [];
+    let selectedIdx = 0;
 
-      const params = new URLSearchParams(window.location.search);
-      const id = params.get('id');
-      const services = getServicesData();
-      currentService = services.find(s => s.id === id) || services[0];
+    function resolveServiceImages(service, fallbackIndex = 0) {
+      const imgs = Array.isArray(service.images) ? service.images : [];
+      return Array.from({ length: 8 }, (_, i) => imgs[i] || `images/${fallbackIndex + 1}-${i + 1}.jpg`);
+    }
+
+    function resolveImagePrices(service) {
+      const prices = Array.isArray(service.imagePrices) ? service.imagePrices : [];
+      return Array.from({ length: 8 }, (_, i) => prices[i] || service.price || 'আলোচনা সাপেক্ষে');
+    }
+
+    function renderServiceDetail(services, requestedId) {
+      const foundIndex = services.findIndex(s => String(s.id) === String(requestedId));
+      currentService = foundIndex >= 0 ? services[foundIndex] : services[0];
+      const serviceIndex = foundIndex >= 0 ? foundIndex : 0;
+
+      document.getElementById('pageServiceTitle').textContent = currentService.name || 'সার্ভিস তথ্য';
+
+      currentImgs = resolveServiceImages(currentService, serviceIndex);
+      currentPrices = resolveImagePrices(currentService);
+      if (selectedIdx >= currentImgs.length) selectedIdx = 0;
 
       const container = document.getElementById('detailContainer');
-      const imgs = (currentService.images && currentService.images.length) ? currentService.images : [];
-
       container.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div>
-            <div class="h-72 sm:h-96 rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center mb-3">
-              <img id="mainGalleryImg" src="${escapeHtml(imgs[0] || '')}" alt="${escapeHtml(currentService.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('mainImgFallback').classList.remove('hidden');">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="h-72 sm:h-96 rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center relative">
+              <img id="mainGalleryImg" src="${escapeHtml(currentImgs[selectedIdx])}" alt="${escapeHtml(currentService.name)}"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; document.getElementById('mainImgFallback').classList.remove('hidden');">
               <i id="mainImgFallback" class="fa-solid fa-image text-5xl text-slate-300 hidden"></i>
+              <span id="mainPhotoBadge" class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-navy-950/80 text-white text-xs font-bold">
+                নমুনা ${selectedIdx + 1} • ${escapeHtml(currentPrices[selectedIdx])}
+              </span>
             </div>
-            <div class="grid grid-cols-4 gap-2">
-              ${imgs.slice(0, 8).map((src, i) => `
-                <button type="button" data-img="${escapeHtml(src)}" class="gallery-thumb h-16 sm:h-20 rounded-xl bg-slate-100 border-2 ${i===0 ? 'border-royal-600' : 'border-slate-200'} overflow-hidden flex items-center justify-center">
-                  <img src="${escapeHtml(src)}" class="w-full h-full object-cover" onerror="this.style.display='none';">
-                </button>`).join('')}
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="thumbGrid">
+              ${currentImgs.map((src, i) => `
+                <button type="button" data-idx="${i}" data-img="${escapeHtml(src)}" data-price="${escapeHtml(currentPrices[i])}"
+                  class="gallery-thumb text-left rounded-xl bg-white border-2 ${i === selectedIdx ? 'border-royal-600' : 'border-slate-200'} overflow-hidden hover:border-royal-600 transition-all flex flex-col">
+                  <div class="w-full h-16 sm:h-20 bg-slate-100 flex items-center justify-center overflow-hidden">
+                    <img src="${escapeHtml(src)}" alt="নমুনা ${i + 1}" class="w-full h-full object-cover"
+                      onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <i class="fa-solid fa-image text-slate-300 text-lg hidden"></i>
+                  </div>
+                  <div class="px-2 py-1.5 border-t border-slate-100 bg-slate-50">
+                    <p class="text-[10px] font-semibold text-slate-500">ছবি ${i + 1}</p>
+                    <p class="text-[11px] font-bold text-amber-600 truncate">${escapeHtml(currentPrices[i])}</p>
+                  </div>
+                </button>
+              `).join('')}
             </div>
           </div>
 
-          <div class="flex flex-col justify-between">
+          <div class="lg:col-span-5 flex flex-col justify-between">
             <div>
               <span class="px-3 py-1 rounded-full bg-blue-50 text-royal-600 text-xs font-bold">${escapeHtml(currentService.category || 'প্রিন্টিং')}</span>
-              <h1 class="text-3xl font-bold text-navy-900 mt-3">${escapeHtml(currentService.name)}</h1>
-              <p class="text-2xl font-bold text-amber-600 mt-2">${escapeHtml(currentService.price || 'আলোচনা সাপেক্ষে')}</p>
+              <h2 class="text-3xl font-bold text-navy-900 mt-3">${escapeHtml(currentService.name)}</h2>
+              <p id="activePriceDisplay" class="text-2xl font-bold text-amber-600 mt-2">${escapeHtml(currentPrices[selectedIdx])}</p>
               <p class="text-sm text-slate-600 leading-relaxed mt-4">${escapeHtml(currentService.description || '')}</p>
 
               <div class="grid grid-cols-2 gap-3 mt-6 text-sm">
@@ -128,14 +168,24 @@
               </a>
             </div>
           </div>
-        </div>`;
+        </div>
+      `;
 
       document.querySelectorAll('.gallery-thumb').forEach(btn => {
         btn.addEventListener('click', () => {
+          selectedIdx = Number(btn.dataset.idx || 0);
+          const src = btn.dataset.img || '';
+          const price = btn.dataset.price || currentService.price || 'আলোচনা সাপেক্ষে';
+
           const main = document.getElementById('mainGalleryImg');
+          const fallback = document.getElementById('mainImgFallback');
           main.style.display = 'block';
-          document.getElementById('mainImgFallback').classList.add('hidden');
-          main.src = btn.dataset.img;
+          fallback.classList.add('hidden');
+          main.src = src;
+
+          document.getElementById('activePriceDisplay').textContent = price;
+          document.getElementById('mainPhotoBadge').textContent = `নমুনা ${selectedIdx + 1} • ${price}`;
+
           document.querySelectorAll('.gallery-thumb').forEach(b => b.classList.replace('border-royal-600', 'border-slate-200'));
           btn.classList.replace('border-slate-200', 'border-royal-600');
         });
@@ -143,10 +193,30 @@
 
       const modal = document.getElementById('orderModal');
       document.getElementById('openOrderModalBtn').addEventListener('click', () => {
-        document.getElementById('reqServiceName').value = currentService.name;
+        document.getElementById('reqServiceName').value = `${currentService.name} (ছবি ${selectedIdx + 1} - ${currentPrices[selectedIdx]})`;
         modal.classList.remove('hidden');
       });
-      document.getElementById('closeOrderModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      renderShellHeader('services');
+      renderShellFooter();
+
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+
+      let services = getServicesData();
+      renderServiceDetail(services, id);
+
+      const modal = document.getElementById('orderModal');
+      const closeModal = () => modal.classList.add('hidden');
+      document.getElementById('closeOrderModalBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
 
       document.getElementById('orderRequestForm').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -163,11 +233,24 @@
         const list = loadLocal(BOPP_STORAGE.REQUESTS, []);
         list.unshift(reqObj);
         saveLocal(BOPP_STORAGE.REQUESTS, list);
-        await boppApiPost('addRequest', reqObj).catch(() => {});
-        modal.classList.add('hidden');
+        if (typeof boppApiPost === 'function') {
+          await boppApiPost('addRequest', reqObj).catch(() => {});
+        }
+        closeModal();
         e.target.reset();
         showToast('আপনার অর্ডার রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে!');
       });
+
+      try {
+        if (typeof boppApiGet === 'function') {
+          const remote = await boppApiGet('services');
+          if (remote && remote.ok && Array.isArray(remote.services) && remote.services.length > 0) {
+            saveLocal(BOPP_STORAGE.SERVICES, remote.services);
+            services = getServicesData();
+            renderServiceDetail(services, id);
+          }
+        }
+      } catch (_) {}
     });
   </script>
 </body>
