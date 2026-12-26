@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমাদের সম্পর্কে ও পেমেন্ট পদ্ধতি | ভূইয়া অফসেট প্রিন্টিং প্রেস</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Hind Siliguri"', 'sans-serif'] },
+                    colors: {
+                        navy: { 800: '#1e293b', 900: '#0f172a', 950: '#090e1a' },
+                        royal: { 600: '#2563eb', 700: '#1d4ed8' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen w-full overflow-x-hidden flex flex-col">
+
+    <!-- কমন Header ও 3-Line Drawer (shell.js থেকে রেন্ডার হবে) -->
+    <div id="site-header"></div>
+
+    <!-- ========================================================= -->
+    <!-- MAIN CONTENT                                              -->
+    <!-- ========================================================= -->
+    <main class="flex-1 w-full flex flex-col">
+
+        <!-- Hero Banner -->
+        <section class="relative w-full bg-gradient-to-br from-navy-950 via-navy-900 to-royal-700 text-white py-10 md:py-14 overflow-hidden">
+            <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+            <div class="site-container relative z-10 text-center">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold mb-3">
+                    <i class="fa-solid fa-circle-info"></i> প্রতিষ্ঠান পরিচিতি ও লেনদেন তথ্য
+                </span>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold">আমাদের সম্পর্কে ও পেমেন্ট পদ্ধতি</h1>
+            </div>
+        </section>
+
+        <!-- About + Payment + Contact -->
+        <section class="site-container py-8 sm:py-10 space-y-8">
+
+            <!-- About Card -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-print"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-royal-600 uppercase">আমাদের সম্পর্কে</p>
+                        <h2 class="text-2xl font-bold text-navy-900">ভূইয়া অফসেট প্রিন্টিং প্রেস</h2>
+                    </div>
+                </div>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    পলাশ, নরসিংদীতে অবস্থিত ভূইয়া অফসেট প্রিন্টিং প্রেস আধুনিক অফসেট প্রিন্টিং, দাওয়াত কার্ড, ভিজিটিং কার্ড, পোস্টার, লিফলেট, ক্যাশ মেমো, প্যাকেজিং এবং ফেসবুক-ইনস্টাগ্রামসহ যেকোনো সোশ্যাল মিডিয়া পোস্ট ডিজাইনে নির্ভরযোগ্য সেবা দিয়ে আসছে।
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-sm">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <p class="font-bold text-navy-900"><i class="fa-solid fa-check-circle text-emerald-600 mr-1.5"></i> মানসম্মত প্রিন্টিং</p>
+                        <p class="text-slate-500 text-xs mt-1">নির্ভুল কালার, ভালো কাগজ ও পরিচ্ছন্ন ফিনিশিং।</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <p class="font-bold text-navy-900"><i class="fa-solid fa-bolt text-amber-500 mr-1.5"></i> সোশ্যাল মিডিয়া ডিজাইন</p>
+                        <p class="text-slate-500 text-xs mt-1">রাজনৈতিক পোস্ট, বিজ্ঞাপন ও কন্টেন্ট ডিজাইন।</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <p class="font-bold text-navy-900"><i class="fa-solid fa-file-invoice text-royal-600 mr-1.5"></i> স্বচ্ছ হিসাব ও রিসিট</p>
+                        <p class="text-slate-500 text-xs mt-1">ইনভয়েস নম্বর দিয়ে অনলাইনে জমা ও বকেয়া যাচাই।</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Methods Card -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+                <div>
+                    <p class="text-xs font-bold text-royal-600 uppercase">পেমেন্ট পদ্ধতি</p>
+                    <h2 class="text-2xl font-bold text-navy-900">যেভাবে পেমেন্ট করতে পারবেন</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                    <div class="p-5 rounded-2xl bg-pink-50 border border-pink-200">
+                        <p class="font-bold text-pink-700 text-lg">bKash (বিকাশ)</p>
+                        <p class="text-slate-600 text-xs mt-1.5 leading-relaxed">অর্ডার কনফার্ম হওয়ার পর অফিসিয়াল নাম্বারে অগ্রিম বা চূড়ান্ত পেমেন্ট পাঠাতে পারবেন।</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-orange-50 border border-orange-200">
+                        <p class="font-bold text-orange-700 text-lg">Nagad (নগদ)</p>
+                        <p class="text-slate-600 text-xs mt-1.5 leading-relaxed">মোবাইল ব্যাংকিংয়ের মাধ্যমে দ্রুত কিস্তি বা সম্পূর্ণ বিল পরিশোধ করা যায়।</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-purple-50 border border-purple-200">
+                        <p class="font-bold text-purple-700 text-lg">Rocket (রকেট)</p>
+                        <p class="text-slate-600 text-xs mt-1.5 leading-relaxed">সহজ ও নিরাপদ ডিজিটাল লেনদেনের সুবিধা।</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <p class="font-bold text-emerald-700 text-lg">ক্যাশ / ব্যাংক</p>
+                        <p class="text-slate-600 text-xs mt-1.5 leading-relaxed">সরাসরি প্রেসে এসে ক্যাশ অথবা ব্যাংক ট্রান্সফারের মাধ্যমে বিল পরিশোধ করুন।</p>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-900">
+                    <strong>নোট:</strong> প্রিন্টিং কাজে ভুয়া বা কনফার্ম না হওয়া অর্ডার এড়াতে আগে আমাদের সাথে ফোনে/হোয়াটসঅ্যাপে কথা বলে ডিজাইন ও পরিমাণ চূড়ান্ত করুন। পেমেন্টের পর আপনার <strong>BOP-YYYY-XXXX</strong> ইনভয়েস আপডেট হয়ে যাবে।
+                </div>
+            </div>
+
+            <!-- Contact & Quick Action -->
+            <div class="bg-navy-950 text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div class="space-y-1.5 text-sm">
+                    <h2 class="text-xl font-bold text-amber-400">সরাসরি যোগাযোগ</h2>
+                    <p><i class="fa-solid fa-location-dot text-amber-400 mr-2"></i> South Side Of BIDC more, Vagger Para, Palash-1610, Narsingdi.</p>
+                    <p><i class="fa-solid fa-phone text-amber-400 mr-2"></i> +880 1725 324 370</p>
+                    <p><i class="fa-solid fa-envelope text-amber-400 mr-2"></i> bhuiyanpress1@gmail.com</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <a href="services.html" class="px-5 py-3 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-bold text-sm">
+                        সেবাসমূহ দেখুন
+                    </a>
+                    <a href="https://wa.me/8801725324370" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপ
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- কমন Footer (shell.js থেকে রেন্ডার হবে) -->
+    <div id="site-footer"></div>
+
+    <script src="shell.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderShellHeader('about');
+            renderShellFooter();
+        });
+    </script>
+</body>
+</html>
