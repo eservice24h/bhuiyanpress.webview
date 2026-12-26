@@ -2,11 +2,14 @@
 
 const BOPP_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
 const BOPP_ADMIN_PIN = '1234';
+const BOPP_PIN_STORAGE_KEY = 'bopp_admin_pin_v1';
 
 const BOPP_STORAGE = {
   SERVICES: 'bopp_services_v4',
   ORDERS: 'bopp_orders_v2',
-  REQUESTS: 'bopp_order_requests_v1'
+  REQUESTS: 'bopp_order_requests_v1',
+  TEAM: 'bopp_team_profiles_v1',
+  PAYMENT_METHODS: 'bopp_payment_methods_v1'
 };
 
 const BOPP_DEFAULT_20_SERVICES = [
@@ -31,6 +34,89 @@ const BOPP_DEFAULT_20_SERVICES = [
   'রেস্টুরেন্ট মেনু কার্ড',
   'প্লাস্টিক আইডি কার্ড'
 ];
+
+const BOPP_DEFAULT_5_TEAM_PROFILES = [
+  {
+    id: 'TM-1',
+    name: 'নাম যুক্ত করুন',
+    role: 'ফাউন্ডার ও স্বত্বাধিকারী',
+    photo: 'images/founder.jpg',
+    bio: 'অফসেট প্রিন্টিং পরিচালনা, কাগজ ও কালির মান নিয়ন্ত্রণ এবং কাস্টমার সার্ভিস তদারকি করেন।',
+    phone: '+8801725324370',
+    visible: true
+  },
+  {
+    id: 'TM-2',
+    name: 'নাম যুক্ত করুন',
+    role: 'সিনিয়র গ্রাফিক্স ডিজাইনার',
+    photo: 'images/designer.jpg',
+    bio: 'ভিজিটিং কার্ড, দাওয়াত কার্ড, ক্যাশ মেমো, ব্যানার এবং সোশ্যাল মিডিয়া পোস্ট ডিজাইন করেন।',
+    phone: '+8801725324370',
+    visible: true
+  },
+  {
+    id: 'TM-3',
+    name: 'নাম যুক্ত করুন',
+    role: 'প্রিন্টিং সুপারভাইজার',
+    photo: 'images/team-3.jpg',
+    bio: 'অফসেট মেশিন অপারেশন, প্লেট সেটিং ও প্রিন্ট কোয়ালিটি চেক করেন।',
+    phone: '+8801725324370',
+    visible: true
+  },
+  {
+    id: 'TM-4',
+    name: 'নাম যুক্ত করুন',
+    role: 'অ্যাকাউন্টস ও বিলিং',
+    photo: 'images/team-4.jpg',
+    bio: 'ইনভয়েস তৈরি, কিস্তি/জমা হিসাব এবং কাস্টমার রেকর্ড সংরক্ষণ করেন।',
+    phone: '+8801725324370',
+    visible: true
+  },
+  {
+    id: 'TM-5',
+    name: 'নাম যুক্ত করুন',
+    role: 'ডেলিভারি ও সাপোর্ট',
+    photo: 'images/team-5.jpg',
+    bio: 'অর্ডার ডেলিভারি সমন্বয় ও কাস্টমার সাপোর্ট প্রদান করেন।',
+    phone: '+8801725324370',
+    visible: true
+  }
+];
+
+const BOPP_DEFAULT_PAYMENT_METHODS = {
+  bkash: {
+    label: 'বিকাশ (bKash)',
+    number: '01700-000000',
+    accountType: 'Personal / Merchant',
+    note: 'Send Money বা Payment করার পর রেফারেন্সে ইনভয়েস নম্বর লিখুন।'
+  },
+  nagad: {
+    label: 'নগদ (Nagad)',
+    number: '01700-000000',
+    accountType: 'Personal',
+    note: 'পেমেন্ট শেষে ট্রানজেকশন আইডি সংরক্ষণ করুন।'
+  },
+  rocket: {
+    label: 'রকেট (Rocket)',
+    number: '01700-000000-0',
+    accountType: 'Personal',
+    note: 'চেক ডিজিটসহ সঠিক নাম্বারে টাকা পাঠান।'
+  },
+  bank: {
+    label: 'ব্যাংক অ্যাকাউন্ট',
+    bankName: 'ব্যাংকের নাম যুক্ত করুন',
+    accountName: 'ভূইয়া অফসেট প্রিন্টিং প্রেস',
+    accountNumber: '0000000000000',
+    branch: 'পলাশ শাখা, নরসিংদী',
+    routingNumber: '',
+    note: 'অনলাইন ট্রান্সফার বা ডিপোজিট স্লিপের ছবি শেয়ার করুন।'
+  },
+  cash: {
+    label: 'সরাসরি ক্যাশ',
+    officeAddress: 'South Side Of BIDC more, Vagger Para, Palash-1610, Narsingdi.',
+    note: 'অফিসে এসে সরাসরি ক্যাশ জমা দিয়ে ক্যাশ মেমো বুঝে নিন।'
+  }
+};
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (m) => ({
@@ -58,6 +144,14 @@ function getInvoicePrefix(year = new Date().getFullYear()) {
   return `BOP-${year}-`;
 }
 
+function normalizeInvoiceQuery(raw, year = new Date().getFullYear()) {
+  const clean = String(raw || '').trim().toUpperCase();
+  if (!clean) return '';
+  if (/^BOP-\d{4}-\d+$/i.test(clean)) return clean;
+  const digits = clean.replace(/\D/g, '');
+  return digits ? `${getInvoicePrefix(year)}${digits}` : clean;
+}
+
 function getNextInvoiceNo(orders = [], year = new Date().getFullYear()) {
   const prefix = getInvoicePrefix(year);
   let maxSerial = 2000;
@@ -68,6 +162,25 @@ function getNextInvoiceNo(orders = [], year = new Date().getFullYear()) {
     }
   });
   return `${prefix}${maxSerial + 1}`;
+}
+
+function getAdminPin() {
+  try {
+    return localStorage.getItem(BOPP_PIN_STORAGE_KEY) || BOPP_ADMIN_PIN;
+  } catch (_) {
+    return BOPP_ADMIN_PIN;
+  }
+}
+
+function setAdminPin(newPin) {
+  const clean = String(newPin || '').trim();
+  if (clean.length < 4) return false;
+  try {
+    localStorage.setItem(BOPP_PIN_STORAGE_KEY, clean);
+    return true;
+  } catch (_) {
+    return false;
+  }
 }
 
 function numberToBanglaWords(num) {
@@ -125,6 +238,7 @@ function getDefaultServices() {
     piece: 'প্রয়োজন অনুযায়ী',
     description: `${name} — মানসম্মত প্রিন্টিং ও দ্রুত ডেলিভারি।`,
     images: Array.from({ length: 8 }, (_, i) => `images/${idx + 1}-${i + 1}.jpg`),
+    imagePrices: Array.from({ length: 8 }, () => 'আলোচনা সাপেক্ষে'),
     visibleToCustomer: true
   }));
 }
@@ -192,16 +306,35 @@ function getServicesData() {
     s = getDefaultServices();
     saveLocal(BOPP_STORAGE.SERVICES, s);
   }
-  return s;
+  return s.map((item, idx) => ({
+    ...item,
+    images: Array.from({ length: 8 }, (_, i) => item.images?.[i] || `images/${idx + 1}-${i + 1}.jpg`),
+    imagePrices: Array.from({ length: 8 }, (_, i) => item.imagePrices?.[i] || item.price || 'আলোচনা সাপেক্ষে')
+  }));
 }
 
-function getOrdersData() {
-  let o = loadLocal(BOPP_STORAGE.ORDERS, null);
-  if (!Array.isArray(o)) {
-    o = getDefaultOrders();
-    saveLocal(BOPP_STORAGE.ORDERS, o);
+function getTeamProfilesData() {
+  let list = loadLocal(BOPP_STORAGE.TEAM, null);
+  if (!Array.isArray(list) || list.length < 5) {
+    list = BOPP_DEFAULT_5_TEAM_PROFILES.map((p, i) => (list && list[i] ? { ...p, ...list[i] } : { ...p }));
+    saveLocal(BOPP_STORAGE.TEAM, list);
   }
-  return o;
+  return list;
+}
+
+function getPaymentMethodsData() {
+  const saved = loadLocal(BOPP_STORAGE.PAYMENT_METHODS, null);
+  if (!saved || typeof saved !== 'object') {
+    saveLocal(BOPP_STORAGE.PAYMENT_METHODS, BOPP_DEFAULT_PAYMENT_METHODS);
+    return { ...BOPP_DEFAULT_PAYMENT_METHODS };
+  }
+  return {
+    bkash: { ...BOPP_DEFAULT_PAYMENT_METHODS.bkash, ...(saved.bkash || {}) },
+    nagad: { ...BOPP_DEFAULT_PAYMENT_METHODS.nagad, ...(saved.nagad || {}) },
+    rocket: { ...BOPP_DEFAULT_PAYMENT_METHODS.rocket, ...(saved.rocket || {}) },
+    bank: { ...BOPP_DEFAULT_PAYMENT_METHODS.bank, ...(saved.bank || {}) },
+    cash: { ...BOPP_DEFAULT_PAYMENT_METHODS.cash, ...(saved.cash || {}) }
+  };
 }
 
 function getOrderPaid(order) {
@@ -287,6 +420,7 @@ function renderShellHeader(active = 'home') {
             ${navLink('index.html', 'home', 'fa-house', 'হোম')}
             ${navLink('services.html', 'services', 'fa-layer-group', 'সেবাসমূহ')}
             ${navLink('about.html', 'about', 'fa-circle-info', 'সম্পর্কে ও পেমেন্ট')}
+            ${navLink('team.html', 'team', 'fa-users', 'টিম')}
             ${navLink('admin.html', 'admin', 'fa-lock', 'অ্যাডমিন')}
           </nav>
 
@@ -316,6 +450,7 @@ function renderShellHeader(active = 'home') {
         ${drawerLink('index.html#socialMediaHighlight', 'social', 'fa-share-nodes', 'সোশ্যাল মিডিয়া ডিজাইন')}
         ${drawerLink('services.html', 'services', 'fa-layer-group', 'আমাদের সেবাসমূহ')}
         ${drawerLink('about.html', 'about', 'fa-circle-info', 'আমাদের সম্পর্কে ও পেমেন্ট')}
+        ${drawerLink('team.html', 'team', 'fa-users', 'ফাউন্ডার ও টিম প্রোফাইল')}
         <div class="pt-3 mt-3 border-t border-slate-800">
           <a href="admin.html" class="block px-4 py-3 rounded-xl bg-royal-600/20 border border-royal-600/40 hover:bg-royal-600 text-white transition-colors">
             <i class="fa-solid fa-lock w-5 text-center mr-2 text-amber-400"></i> অ্যাডমিন ড্যাশবোর্ড
@@ -381,6 +516,7 @@ function renderShellFooter() {
               <li><a href="index.html" class="hover:text-amber-400">হোম</a></li>
               <li><a href="services.html" class="hover:text-amber-400">আমাদের সেবাসমূহ</a></li>
               <li><a href="about.html" class="hover:text-amber-400">আমাদের সম্পর্কে ও পেমেন্ট</a></li>
+              <li><a href="team.html" class="hover:text-amber-400">ফাউন্ডার ও টিম প্রোফাইল</a></li>
               <li><a href="admin.html" class="hover:text-amber-400">অ্যাডমিন ড্যাশবোর্ড</a></li>
             </ul>
           </div>
