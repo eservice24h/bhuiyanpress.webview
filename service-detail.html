@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <title>সার্ভিস বিস্তারিত | ভূইয়া অফসেট প্রিন্টিং প্রেস</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Hind Siliguri"', 'sans-serif'] },
+          colors: {
+            navy: { 800: '#1e293b', 900: '#0f172a', 950: '#090e1a' },
+            royal: { 600: '#2563eb', 700: '#1d4ed8' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="theme.css">
+
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1 site-container py-10">
+    <a href="services.html" class="inline-flex items-center gap-2 text-sm font-semibold text-royal-600 hover:text-royal-700 mb-6">
+      <i class="fa-solid fa-arrow-left"></i> সব সেবায় ফিরে যান
+    </a>
+
+    <div id="detailContainer" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8"></div>
+  </main>
+
+  <div id="orderModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden fade-in">
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-lg">অর্ডার রিকোয়েস্ট</h3>
+        <button type="button" id="closeOrderModalBtn" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="orderRequestForm" class="p-6 space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">সিলেক্টেড সার্ভিস</label>
+          <input type="text" id="reqServiceName" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-100 font-bold text-navy-900">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">আপনার নাম <span class="text-rose-500">*</span></label>
+          <input type="text" id="reqName" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">মোবাইল নাম্বার <span class="text-rose-500">*</span></label>
+          <input type="tel" id="reqPhone" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">পরিমাণ (পিছ/বই) <span class="text-rose-500">*</span></label>
+          <input type="text" id="reqQty" required placeholder="যেমন: ১০০০ পিছ" class="w-full px-4 py-2.5 rounded-xl border border-slate-300">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ঠিকানা / নোট</label>
+          <textarea id="reqNote" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-slate-300"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-bold">অর্ডার সাবমিট করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="shell.js"></script>
+  <script>
+    let currentService = null;
+    document.addEventListener('DOMContentLoaded', () => {
+      renderShellHeader('services');
+      renderShellFooter();
+
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const services = getServicesData();
+      currentService = services.find(s => s.id === id) || services[0];
+
+      const container = document.getElementById('detailContainer');
+      const imgs = (currentService.images && currentService.images.length) ? currentService.images : [];
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div>
+            <div class="h-72 sm:h-96 rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center mb-3">
+              <img id="mainGalleryImg" src="${escapeHtml(imgs[0] || '')}" alt="${escapeHtml(currentService.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('mainImgFallback').classList.remove('hidden');">
+              <i id="mainImgFallback" class="fa-solid fa-image text-5xl text-slate-300 hidden"></i>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              ${imgs.slice(0, 8).map((src, i) => `
+                <button type="button" data-img="${escapeHtml(src)}" class="gallery-thumb h-16 sm:h-20 rounded-xl bg-slate-100 border-2 ${i===0 ? 'border-royal-600' : 'border-slate-200'} overflow-hidden flex items-center justify-center">
+                  <img src="${escapeHtml(src)}" class="w-full h-full object-cover" onerror="this.style.display='none';">
+                </button>`).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-blue-50 text-royal-600 text-xs font-bold">${escapeHtml(currentService.category || 'প্রিন্টিং')}</span>
+              <h1 class="text-3xl font-bold text-navy-900 mt-3">${escapeHtml(currentService.name)}</h1>
+              <p class="text-2xl font-bold text-amber-600 mt-2">${escapeHtml(currentService.price || 'আলোচনা সাপেক্ষে')}</p>
+              <p class="text-sm text-slate-600 leading-relaxed mt-4">${escapeHtml(currentService.description || '')}</p>
+
+              <div class="grid grid-cols-2 gap-3 mt-6 text-sm">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <p class="text-xs text-slate-500">কোয়ালিটি</p>
+                  <p class="font-bold text-navy-900">${escapeHtml(currentService.quality || 'স্ট্যান্ডার্ড')}</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <p class="text-xs text-slate-500">পিছ / ইউনিট</p>
+                  <p class="font-bold text-navy-900">${escapeHtml(currentService.piece || 'প্রয়োজন অনুযায়ী')}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <button type="button" id="openOrderModalBtn" class="flex-1 py-3.5 px-6 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-bold text-sm shadow-lg">
+                <i class="fa-solid fa-cart-plus mr-1.5"></i> অর্ডার করুন
+              </button>
+              <a href="tel:+8801725324370" class="py-3.5 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm">
+                <i class="fa-solid fa-phone mr-1.5"></i> কল করুন
+              </a>
+            </div>
+          </div>
+        </div>`;
+
+      document.querySelectorAll('.gallery-thumb').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const main = document.getElementById('mainGalleryImg');
+          main.style.display = 'block';
+          document.getElementById('mainImgFallback').classList.add('hidden');
+          main.src = btn.dataset.img;
+          document.querySelectorAll('.gallery-thumb').forEach(b => b.classList.replace('border-royal-600', 'border-slate-200'));
+          btn.classList.replace('border-slate-200', 'border-royal-600');
+        });
+      });
+
+      const modal = document.getElementById('orderModal');
+      document.getElementById('openOrderModalBtn').addEventListener('click', () => {
+        document.getElementById('reqServiceName').value = currentService.name;
+        modal.classList.remove('hidden');
+      });
+      document.getElementById('closeOrderModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+
+      document.getElementById('orderRequestForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const reqObj = {
+          id: 'REQ-' + Date.now(),
+          date: todayISO(),
+          serviceName: document.getElementById('reqServiceName').value,
+          customerName: document.getElementById('reqName').value.trim(),
+          phone: document.getElementById('reqPhone').value.trim(),
+          qty: document.getElementById('reqQty').value.trim(),
+          note: document.getElementById('reqNote').value.trim(),
+          status: 'নতুন'
+        };
+        const list = loadLocal(BOPP_STORAGE.REQUESTS, []);
+        list.unshift(reqObj);
+        saveLocal(BOPP_STORAGE.REQUESTS, list);
+        await boppApiPost('addRequest', reqObj).catch(() => {});
+        modal.classList.add('hidden');
+        e.target.reset();
+        showToast('আপনার অর্ডার রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে!');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <title>ভূইয়া অফসেট প্রিন্টিং প্রেস | হোম</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Hind Siliguri"', 'sans-serif'] },
+          colors: {
+            navy: { 800: '#1e293b', 900: '#0f172a', 950: '#090e1a' },
+            royal: { 600: '#2563eb', 700: '#1d4ed8' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="theme.css">
+
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1 flex flex-col">
+    <section class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-royal-700 text-white py-14 md:py-20 overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+      <div class="site-container relative z-10 text-center max-w-3xl mx-auto">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold mb-4">
+          <i class="fa-solid fa-award"></i> আধুনিক অফসেট প্রিন্টিং ও গ্রাফিক ডিজাইন সলিউশন
+        </span>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-6">
+          ভূইয়া অফসেট প্রিন্টিং প্রেস
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+          <a href="tel:+8801725324370" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm shadow-lg transition-all flex items-center gap-2">
+            <i class="fa-solid fa-phone"></i> কল করুন
+          </a>
+          <a href="services.html" class="px-5 py-2.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-semibold text-sm transition-all flex items-center gap-2">
+            <i class="fa-solid fa-layer-group"></i> সেবাসমূহ দেখুন
+          </a>
+        </div>
+
+        <div class="bg-white/95 backdrop-blur-md p-4 sm:p-6 rounded-2xl shadow-2xl border border-white/20 text-slate-800 max-w-2xl mx-auto">
+          <h2 class="text-base sm:text-lg font-bold text-navy-900 mb-3 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-file-invoice text-royal-600"></i> আপনার ইনভয়েস / অর্ডার ট্র্যাক করুন
+          </h2>
+          <form id="invoiceSearchForm" class="flex flex-col sm:flex-row gap-2.5">
+            <input type="text" id="invoiceSearchInput" placeholder="ইনভয়েস নাম্বার লিখুন (যেমন: BOP-2026-2001)" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600 bg-white">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-royal-600 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shrink-0">
+              <i class="fa-solid fa-magnifying-glass"></i> সার্চ করুন
+            </button>
+          </form>
+          <p class="text-xs text-slate-500 mt-2.5" id="testInvoiceHints"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="searchResultSection" class="hidden site-container max-w-4xl py-8 fade-in"></section>
+
+    <section id="socialMediaHighlight" class="site-container py-12">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="max-w-xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-2">ডিজিটাল সার্ভিস</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 mb-2">সোশ্যাল মিডিয়া ডিজাইন ও ব্যানার</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">ফেসবুক পোস্ট, কভার, প্রোডাক্ট ব্যানার ও প্রমোশনাল ডিজাইনের জন্য আকর্ষণীয় ও মানসম্মত গ্রাফিক ডিজাইন সেবা।</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="tel:+8801725324370" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-royal-600 text-white font-bold text-sm transition-colors">
+            <i class="fa-solid fa-phone mr-1.5"></i> অর্ডার করুন
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-container pb-16">
+      <div class="bg-gradient-to-r from-navy-900 to-royal-700 text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <span class="text-amber-300 text-xs font-bold uppercase tracking-wider">২০+ প্রিন্টিং আইটেম</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">আমাদের সেবাসমূহ</h2>
+          <p class="text-sm text-slate-200 mt-2 max-w-xl">ভিজিটিং কার্ড, ক্যাশ মেমো, পোস্টার, বিয়ের কার্ড, প্যাকেজিং, আইডি কার্ডসহ সকল ধরনের প্রিন্টিং সেবা ও বিবরণ দেখতে ক্লিক করুন।</p>
+        </div>
+        <a href="services.html" class="px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm shadow-lg transition-all flex items-center gap-2 shrink-0">
+          <span>সব সেবা দেখুন</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="shell.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderShellHeader('home');
+      renderShellFooter();
+
+      const year = new Date().getFullYear();
+      const inv1 = `BOP-${year}-2001`;
+      const inv2 = `BOP-${year}-2002`;
+      const hints = document.getElementById('testInvoiceHints');
+      hints.innerHTML = `টেস্ট করতে ক্লিক করুন: <button type="button" data-inv="${inv1}" class="text-royal-600 font-semibold underline mx-1">${inv1} (পরিশোধিত)</button> | <button type="button" data-inv="${inv2}" class="text-royal-600 font-semibold underline mx-1">${inv2} (বাকি আছে)</button>`;
+      hints.querySelectorAll('button[data-inv]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('invoiceSearchInput').value = btn.dataset.inv;
+          searchInvoice(btn.dataset.inv);
+        });
+      });
+
+      document.getElementById('invoiceSearchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = document.getElementById('invoiceSearchInput').value.trim();
+        if (q) searchInvoice(q);
+      });
+    });
+
+    function searchInvoice(query) {
+      const orders = getOrdersData();
+      const section = document.getElementById('searchResultSection');
+      const order = orders.find(o => String(o.invoiceNo).toLowerCase() === query.toLowerCase());
+      section.classList.remove('hidden');
+
+      if (!order) {
+        section.innerHTML = `
+          <div class="bg-rose-50 border border-rose-200 text-rose-700 p-6 rounded-2xl text-center">
+            <i class="fa-solid fa-circle-xmark text-3xl mb-2"></i>
+            <p class="font-bold">কোনো ইনভয়েস পাওয়া যায়নি!</p>
+            <p class="text-sm mt-1">সঠিক ইনভয়েস নাম্বার দিয়ে আবার চেষ্টা করুন।</p>
+          </div>`;
+        return;
+      }
+
+      const paid = getOrderPaid(order);
+      const due = getOrderDue(order);
+      const paymentsHtml = (order.payments || []).length
+        ? order.payments.map(p => `<li class="flex justify-between text-xs py-1.5 border-b border-slate-100"><span>${escapeHtml(p.date)} (${escapeHtml(p.note || 'জমা')})</span><strong class="text-emerald-700">${formatBDT(p.amount)}</strong></li>`).join('')
+        : `<li class="text-xs text-slate-400 py-1">কোনো পেমেন্ট রেকর্ড নেই।</li>`;
+
+      section.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-lg p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-4">
+            <div>
+              <span class="text-xs font-bold text-royal-600 uppercase">ইনভয়েস ট্র্যাকিং রেজাল্ট</span>
+              <h3 class="text-2xl font-bold text-navy-900">${escapeHtml(order.invoiceNo)}</h3>
+              <p class="text-xs text-slate-500">অর্ডার তারিখ: ${escapeHtml(order.date)}</p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-50 text-royal-700 border border-blue-200 self-start">${escapeHtml(order.status)}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div class="space-y-1.5">
+              <p><span class="text-slate-500">কাস্টমার:</span> <strong class="text-navy-900">${escapeHtml(order.customerName)}</strong></p>
+              <p><span class="text-slate-500">প্রোডাক্ট:</span> <strong>${escapeHtml(order.product)}</strong> (${escapeHtml(order.quantity)})</p>
+              <p><span class="text-slate-500">ঠিকানা:</span> ${escapeHtml(order.address)}</p>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+              <div class="flex justify-between"><span>মোট টাকা:</span><strong>${formatBDT(order.totalAmount)}</strong></div>
+              <div class="flex justify-between"><span>মোট জমা:</span><strong class="text-emerald-600">${formatBDT(paid)}</strong></div>
+              <div class="flex justify-between pt-1.5 border-t border-slate-200"><span>বাকি টাকা:</span><strong class="${due === 0 ? 'text-emerald-600' : 'text-rose-600'}">${due === 0 ? 'পরিশোধিত (৳ 0)' : formatBDT(due)}</strong></div>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200">
+            <h4 class="text-xs font-bold text-slate-700 mb-2">পেমেন্ট হিস্ট্রি:</h4>
+            <ul>${paymentsHtml}</ul>
+          </div>
+        </div>`;
+      section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+</body>
+</html>

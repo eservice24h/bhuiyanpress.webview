@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <title>আমাদের সম্পর্কে ও পেমেন্ট | ভূইয়া অফসেট প্রিন্টিং প্রেস</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Hind Siliguri"', 'sans-serif'] },
+          colors: {
+            navy: { 800: '#1e293b', 900: '#0f172a', 950: '#090e1a' },
+            royal: { 600: '#2563eb', 700: '#1d4ed8' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="theme.css">
+
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1 site-container py-12 space-y-10">
+    <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10">
+      <span class="text-royal-600 font-bold text-xs uppercase tracking-wider">পরিচিতি</span>
+      <h1 class="text-3xl font-bold text-navy-900 mt-1 mb-4">ভূইয়া অফসেট প্রিন্টিং প্রেস</h1>
+      <p class="text-slate-600 leading-relaxed max-w-3xl">
+        পলাশ, নরসিংদী অঞ্চলের একটি বিশ্বস্ত ও আধুনিক প্রিন্টিং প্রতিষ্ঠান। আমরা উন্নত অফসেট ও ডিজিটাল প্রিন্টিং মেশিন এবং দক্ষ কারিগরদের মাধ্যমে প্রতিটি কাজ নিখুঁতভাবে ও সময়মতো সম্পন্ন করি।
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+        <div class="p-5 rounded-2xl bg-blue-50 border border-blue-100 text-center">
+          <i class="fa-solid fa-award text-royal-600 text-2xl mb-2"></i>
+          <h3 class="font-bold text-navy-900">সর্বোচ্চ মান</h3>
+        </div>
+        <div class="p-5 rounded-2xl bg-amber-50 border border-amber-100 text-center">
+          <i class="fa-solid fa-clock text-amber-600 text-2xl mb-2"></i>
+          <h3 class="font-bold text-navy-900">সময়মতো ডেলিভারি</h3>
+        </div>
+        <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-100 text-center">
+          <i class="fa-solid fa-tags text-emerald-600 text-2xl mb-2"></i>
+          <h3 class="font-bold text-navy-900">ন্যায্য মূল্য</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10">
+      <span class="text-royal-600 font-bold text-xs uppercase tracking-wider">পেমেন্ট মাধ্যম</span>
+      <h2 class="text-2xl font-bold text-navy-900 mt-1 mb-6">আমাদের পেমেন্ট পদ্ধতিসমূহ</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-center text-sm font-bold">
+        <div class="p-4 rounded-2xl bg-pink-50 border border-pink-200 text-pink-700">বিকাশ (bKash)</div>
+        <div class="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-orange-700">নগদ (Nagad)</div>
+        <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 text-purple-700">রকেট (Rocket)</div>
+        <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-blue-700">ব্যাংক ট্রান্সফার</div>
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700">সরাসরি ক্যাশ</div>
+      </div>
+      <p class="text-xs text-slate-500 mt-5">পেমেন্ট ও অর্ডার সংক্রান্ত যেকোনো তথ্যের জন্য কল করুন: <a href="tel:+8801725324370" class="text-royal-600 font-bold">+880 1725 324 370</a></p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="shell.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderShellHeader('about');
+      renderShellFooter();
+    });
+  </script>
+</body>
+</html>
