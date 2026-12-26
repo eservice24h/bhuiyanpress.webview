@@ -1,1 +1,124 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ভূইয়া অফসেট প্রিন্টিং প্রেস — হোম</title>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
 
+  <main class="container">
+    <!-- হিরো সেকশন -->
+    <section id="customer-hero"></section>
+
+    <!-- ১৪টি প্রিন্টিং সার্ভিস (হোমে কোনো প্রাইস থাকবে না) -->
+    <section id="services" class="section">
+      <div class="flex-between flex-wrap mb-16">
+        <div>
+          <h2 style="margin:0;">প্রিন্টিং সার্ভিসসমূহ</h2>
+          <p style="margin:0;">যেকোনো আইটেমে ক্লিক করে ডিজাইন গ্যালারি ও প্যাকেজ দেখুন।</p>
+        </div>
+      </div>
+      <div id="services-grid" class="grid-3"></div>
+    </section>
+
+    <!-- আলাদা সেকশন: সোশ্যাল মিডিয়া ডিজাইন সার্ভিস -->
+    <section id="social-design" class="section">
+      <div class="card" style="background:var(--primary-soft); border-color:#bfdbfe; margin-bottom:20px;">
+        <h2 style="margin:0 0 4px 0;">সোশ্যাল মিডিয়া ডিজাইন সার্ভিস</h2>
+        <p style="margin:0;">রাজনৈতিক পোস্টার, ব্যানার, কভার ও প্রোমোশনাল ডিজাইনের আলাদা সেকশন।</p>
+      </div>
+      <div id="social-design-grid" class="grid-2"></div>
+    </section>
+
+    <!-- ইনভয়েস ট্র্যাকিং (কাস্টমার শুধু স্ট্যাটাস ও বকেয়া দেখবে; প্রিন্ট বাটন নেই) -->
+    <section id="track" class="section">
+      <div class="card">
+        <h2 style="margin-bottom:6px;">ইনভয়েস ট্র্যাক করুন</h2>
+        <p>আপনার ইনভয়েস নম্বর (যেমন: <strong>INV-1001</strong>) দিয়ে কাজের স্ট্যাটাস ও বকেয়া জানুন।</p>
+        <form id="track-form" class="flex gap-8 flex-wrap">
+          <input
+            type="text"
+            id="track-input"
+            class="input"
+            style="max-width:340px;"
+            placeholder="ইনভয়েস নম্বর লিখুন"
+            required
+          />
+          <button type="submit" class="btn btn-primary">সার্চ করুন</button>
+        </form>
+        <div id="track-result"></div>
+      </div>
+    </section>
+
+    <!-- অর্ডার ফর্ম (অর্ডার নাও চাপলে আইটেম, কোয়ালিটি ও পিস অটো-সিলেক্ট হবে) -->
+    <section id="order-section" class="section">
+      <div class="card" style="max-width:780px; margin:0 auto;">
+        <h2 style="margin-bottom:6px;">অর্ডার ফর্ম</h2>
+        <p>ক্যাটালগ থেকে <strong>অর্ডার নাও</strong> চাপলে প্রোডাক্ট ও কোয়ালিটি এখানে অটোমেটিক বসে যাবে।</p>
+
+        <div id="cust-prev-due-alert" class="alert alert-danger hidden"></div>
+        <div id="cust-order-feedback" class="alert alert-success hidden"></div>
+
+        <form id="customer-order-form">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="cust-ord-phone">মোবাইল নম্বর *</label>
+              <input type="tel" id="cust-ord-phone" class="input" placeholder="017XXXXXXXX" required />
+            </div>
+            <div class="form-group">
+              <label for="cust-ord-name">নাম / প্রতিষ্ঠানের নাম *</label>
+              <input type="text" id="cust-ord-name" class="input" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="cust-ord-email">ইমেইল</label>
+              <input type="email" id="cust-ord-email" class="input" placeholder="optional@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="cust-ord-address">ঠিকানা *</label>
+              <input type="text" id="cust-ord-address" class="input" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="cust-ord-service">আইটেম / সার্ভিস *</label>
+              <select id="cust-ord-service" class="select" required></select>
+            </div>
+            <div class="form-group">
+              <label for="cust-ord-variant">কোয়ালিটি / প্যাকেজ</label>
+              <input type="text" id="cust-ord-variant" class="input" placeholder="অটো-সিলেক্ট হবে" />
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="cust-ord-qty">পরিমাণ</label>
+              <input type="number" id="cust-ord-qty" class="input" min="1" value="1" />
+            </div>
+            <div class="form-group">
+              <label for="cust-ord-unit">ইউনিট</label>
+              <input type="text" id="cust-ord-unit" class="input" value="পিস" />
+            </div>
+            <div class="form-group">
+              <label for="cust-ord-total">আনুমানিক বিল (৳)</label>
+              <input type="number" id="cust-ord-total" class="input" min="0" value="0" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">অর্ডার পাঠান</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module" src="./assets/js/customer.js"></script>
+</body>
+</html>
