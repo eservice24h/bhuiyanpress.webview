@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমাদের সেবাসমূহ | ভূইয়া অফসেট প্রিন্টিং প্রেস</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Hind Siliguri"', 'sans-serif'] },
+                    colors: {
+                        navy: { 800: '#1e293b', 900: '#0f172a', 950: '#090e1a' },
+                        royal: { 600: '#2563eb', 700: '#1d4ed8' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen w-full overflow-x-hidden flex flex-col">
+
+    <!-- কমন Header ও 3-Line Drawer (shell.js থেকে রেন্ডার হবে) -->
+    <div id="site-header"></div>
+
+    <!-- ========================================================= -->
+    <!-- MAIN CONTENT                                              -->
+    <!-- ========================================================= -->
+    <main class="flex-1 w-full flex flex-col">
+
+        <!-- Page Header Banner -->
+        <section class="relative w-full bg-gradient-to-br from-navy-950 via-navy-900 to-royal-700 text-white py-10 md:py-12 overflow-hidden">
+            <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+            <div class="site-container relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-semibold mb-2">
+                        <i class="fa-solid fa-layer-group"></i> ২০টি ডিফল্ট প্রিন্টিং আইটেম + অ্যাডমিনের যুক্ত করা সেবা
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold">আমাদের সেবাসমূহ</h1>
+                </div>
+                <div class="w-full md:w-80">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="serviceSearchInput" placeholder="সেবা খুঁজুন (যেমন: পোস্টার, কার্ড)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white text-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="site-container py-8 sm:py-10">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                <p id="serviceCountText" class="text-sm font-semibold text-slate-600">লোড হচ্ছে...</p>
+                <a href="index.html" class="text-sm font-bold text-royal-600 hover:text-navy-900 flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-left"></i> হোমে ফিরে যান
+                </a>
+            </div>
+
+            <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </section>
+
+    </main>
+
+    <!-- কমন Footer (shell.js থেকে রেন্ডার হবে) -->
+    <div id="site-footer"></div>
+
+    <script src="shell.js"></script>
+    <script>
+        function mergeServices(baseList, extraList) {
+            const map = new Map();
+            (baseList || []).forEach(s => {
+                if (s && s.id) map.set(String(s.id), { ...s });
+            });
+            (extraList || []).forEach(s => {
+                if (!s || !s.id) return;
+                const existing = map.get(String(s.id)) || {};
+                const mergedImages = Array.isArray(s.images) && s.images.length
+                    ? Array.from({ length: 8 }, (_, i) => s.images[i] || existing.images?.[i] || `images/1-${i + 1}.jpg`)
+                    : (existing.images || Array.from({ length: 8 }, (_, i) => `images/1-${i + 1}.jpg`));
+                map.set(String(s.id), { ...existing, ...s, images: mergedImages });
+            });
+            return Array.from(map.values()).filter(s => s.visibleToCustomer !== false);
+        }
+
+        function renderServices(services, query = '') {
+            const grid = document.getElementById('servicesGrid');
+            const countText = document.getElementById('serviceCountText');
+            const q = query.trim().toLowerCase();
+
+            const filtered = services.filter(s =>
+                String(s.name || '').toLowerCase().includes(q) ||
+                String(s.category || '').toLowerCase().includes(q) ||
+                String(s.description || '').toLowerCase().includes(q)
+            );
+
+            countText.textContent = `মোট ${filtered.length}টি সেবা দেখানো হচ্ছে`;
+
+            if (!filtered.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-10 text-center">
+                        <p class="font-bold text-navy-900">কোনো সেবা পাওয়া যায়নি</p>
+                        <p class="text-sm text-slate-500 mt-1">অন্য কোনো নাম দিয়ে সার্চ করে দেখুন।</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((srv, idx) => {
+                const coverImg = (Array.isArray(srv.images) && srv.images[0]) ? srv.images[0] : `images/${idx + 1}-1.jpg`;
+                const detailUrl = `service-details.html?id=${encodeURIComponent(srv.id)}`;
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200 hover:border-royal-600 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col group fade-in">
+                        <a href="${detailUrl}" class="block relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                            <img src="${escapeHtml(coverImg)}" alt="${escapeHtml(srv.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.onerror=null;this.src='images/social-1.jpg';">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-navy-900/85 text-amber-300 text-[11px] font-bold">
+                                ${escapeHtml(srv.category || 'প্রিন্টিং')}
+                            </span>
+                        </a>
+                        <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                            <div>
+                                <h2 class="text-lg font-bold text-navy-900 group-hover:text-royal-600 transition-colors">
+                                    <a href="${detailUrl}">${escapeHtml(srv.name)}</a>
+                                </h2>
+                                <p class="text-xs text-slate-500 mt-1 line-clamp-2">${escapeHtml(srv.description || '')}</p>
+                            </div>
+                            <div class="space-y-2 pt-2 border-t border-slate-100">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-slate-500">মূল্য / রেট:</span>
+                                    <strong class="text-navy-900">${escapeHtml(srv.price || 'আলোচনা সাপেক্ষে')}</strong>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <a href="${detailUrl}" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-navy-900 text-navy-900 hover:text-white text-xs font-bold text-center transition-colors">
+                                        বিস্তারিত
+                                    </a>
+                                    <a href="${detailUrl}&order=1" class="py-2 px-3 rounded-xl bg-royal-600 hover:bg-navy-900 text-white text-xs font-bold text-center transition-colors">
+                                        অর্ডার করুন
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            renderShellHeader('services');
+            renderShellFooter();
+
+            const defaults = getDefaultServices();
+            let saved = loadLocal(BOPP_STORAGE.SERVICES, []);
+            let services = mergeServices(defaults, saved);
+            renderServices(services);
+
+            try {
+                const remote = await boppApiGet('services');
+                if (remote && remote.ok && Array.isArray(remote.services) && remote.services.length) {
+                    saveLocal(BOPP_STORAGE.SERVICES, remote.services);
+                    services = mergeServices(defaults, remote.services);
+                    renderServices(services, document.getElementById('serviceSearchInput').value);
+                }
+            } catch (_) {}
+
+            document.getElementById('serviceSearchInput').addEventListener('input', (e) => {
+                renderServices(services, e.target.value);
+            });
+        });
+    </script>
+</body>
+</html>
