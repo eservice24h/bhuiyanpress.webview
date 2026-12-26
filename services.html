@@ -23,7 +23,6 @@
     }
   </script>
   <link rel="stylesheet" href="theme.css">
-
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
   <div id="site-header"></div>
@@ -33,6 +32,7 @@
       <div>
         <span class="text-royal-600 font-bold text-xs uppercase tracking-wider">২০+ প্রিন্টিং আইটেম</span>
         <h1 class="text-2xl sm:text-3xl font-bold text-navy-900">আমাদের সেবাসমূহ</h1>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">যেকোনো আইটেমে ক্লিক করলে ৮টি ছবির গ্যালারি ও প্রতিটি ছবির নিচে মূল্য দেখতে পাবেন।</p>
       </div>
       <div class="w-full md:w-80">
         <input type="text" id="serviceSearch" placeholder="সার্ভিস খুঁজুন (যেমন: ভিজিটিং কার্ড)..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600 bg-white">
@@ -47,41 +47,85 @@
   <script src="shell.js"></script>
   <script>
     let allServices = [];
-    document.addEventListener('DOMContentLoaded', () => {
+
+    document.addEventListener('DOMContentLoaded', async () => {
       renderShellHeader('services');
       renderShellFooter();
+
       allServices = getServicesData().filter(s => s.visibleToCustomer !== false);
       renderGrid(allServices);
 
-      document.getElementById('serviceSearch').addEventListener('input', (e) => {
+      const searchInput = document.getElementById('serviceSearch');
+      searchInput.addEventListener('input', (e) => {
         const q = e.target.value.trim().toLowerCase();
-        renderGrid(allServices.filter(s => s.name.toLowerCase().includes(q) || (s.category || '').toLowerCase().includes(q)));
+        renderGrid(
+          allServices.filter(s =>
+            (s.name || '').toLowerCase().includes(q) ||
+            (s.category || '').toLowerCase().includes(q) ||
+            (s.description || '').toLowerCase().includes(q)
+          )
+        );
       });
+
+      try {
+        if (typeof boppApiGet === 'function') {
+          const remote = await boppApiGet('services');
+          if (remote && remote.ok && Array.isArray(remote.services) && remote.services.length > 0) {
+            saveLocal(BOPP_STORAGE.SERVICES, remote.services);
+            allServices = getServicesData().filter(s => s.visibleToCustomer !== false);
+            const q = searchInput.value.trim().toLowerCase();
+            renderGrid(
+              q
+                ? allServices.filter(s =>
+                    (s.name || '').toLowerCase().includes(q) ||
+                    (s.category || '').toLowerCase().includes(q) ||
+                    (s.description || '').toLowerCase().includes(q)
+                  )
+                : allServices
+            );
+          }
+        }
+      } catch (_) {}
     });
+
+    function getDisplayPrice(service) {
+      if (service.price && service.price !== 'আলোচনা সাপেক্ষে') return service.price;
+      const prices = Array.isArray(service.imagePrices) ? service.imagePrices.filter(Boolean) : [];
+      const custom = prices.find(p => p !== 'আলোচনা সাপেক্ষে');
+      return custom || service.price || 'আলোচনা সাপেক্ষে';
+    }
 
     function renderGrid(list) {
       const grid = document.getElementById('servicesGrid');
-      if (list.length === 0) {
+      if (!list || list.length === 0) {
         grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">কোনো সার্ভিস পাওয়া যায়নি।</div>`;
         return;
       }
-      grid.innerHTML = list.map(s => `
-        <a href="service-detail.html?id=${encodeURIComponent(s.id)}" class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-all p-5 flex flex-col justify-between group">
-          <div>
-            <div class="h-36 rounded-xl bg-slate-100 mb-4 overflow-hidden flex items-center justify-center border border-slate-200">
-              <img src="${escapeHtml((s.images && s.images[0]) || '')}" alt="${escapeHtml(s.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-              <i class="fa-solid fa-print text-3xl text-slate-300 hidden"></i>
+
+      grid.innerHTML = list.map((s, idx) => {
+        const thumb = (Array.isArray(s.images) && s.images[0]) ? s.images[0] : `images/${idx + 1}-1.jpg`;
+        const priceLabel = getDisplayPrice(s);
+        const idEsc = encodeURIComponent(s.id);
+
+        return `
+          <a href="service-details.html?id=${idEsc}" class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-royal-600 transition-all p-5 flex flex-col justify-between group">
+            <div>
+              <div class="h-36 rounded-xl bg-slate-100 mb-4 overflow-hidden flex items-center justify-center border border-slate-200 relative">
+                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(s.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                <i class="fa-solid fa-print text-3xl text-slate-300 hidden"></i>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-navy-950/80 text-amber-300 text-[10px] font-bold">৮টি ছবি</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-royal-600 text-[11px] font-bold">${escapeHtml(s.category || 'প্রিন্টিং')}</span>
+              <h2 class="text-lg font-bold text-navy-900 mt-2 group-hover:text-royal-600 transition-colors">${escapeHtml(s.name)}</h2>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2">${escapeHtml(s.description || '')}</p>
             </div>
-            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-royal-600 text-[11px] font-bold">${escapeHtml(s.category || 'প্রিন্টিং')}</span>
-            <h2 class="text-lg font-bold text-navy-900 mt-2 group-hover:text-royal-600 transition-colors">${escapeHtml(s.name)}</h2>
-            <p class="text-xs text-slate-500 mt-1 line-clamp-2">${escapeHtml(s.description || '')}</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
-            <span class="text-amber-600">${escapeHtml(s.price || 'আলোচনা সাপেক্ষে')}</span>
-            <span class="text-royal-600 flex items-center gap-1">বিস্তারিত <i class="fa-solid fa-arrow-right"></i></span>
-          </div>
-        </a>
-      `).join('');
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold gap-2">
+              <span class="text-amber-600 truncate">${escapeHtml(priceLabel)}</span>
+              <span class="text-royal-600 flex items-center gap-1 shrink-0">বিস্তারিত <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        `;
+      }).join('');
     }
   </script>
 </body>
