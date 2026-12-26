@@ -1,1 +1,787 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অ্যাডমিন ড্যাশবোর্ড | ভূইয়া অফসেট প্রিন্টিং প্রেস</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Hind Siliguri"', 'sans-serif'] },
+                    colors: {
+                        navy: { 800: '#1e293b', 900: '#0f172a', 950: '#090e1a' },
+                        royal: { 600: '#2563eb', 700: '#1d4ed8' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen w-full overflow-x-hidden flex flex-col">
 
+    <!-- কমন Header ও 3-Line Drawer (shell.js থেকে রেন্ডার হবে) -->
+    <div id="site-header"></div>
+
+    <!-- ========================================================= -->
+    <!-- PIN LOCK GATE                                             -->
+    <!-- ========================================================= -->
+    <section id="pinGate" class="flex-1 w-full flex items-center justify-center px-4 py-12">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-7 sm:p-8 max-w-sm w-full text-center space-y-5 fade-in">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-navy-900">অ্যাডমিন লগইন</h1>
+                <p class="text-xs text-slate-500 mt-1">ড্যাশবোর্ড খুলতে পিন দিন (ডিফল্ট: 1234)</p>
+            </div>
+            <form id="pinForm" class="space-y-3">
+                <input type="password" id="pinInput" inputmode="numeric" required placeholder="পিন কোড" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-lg font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-royal-600">
+                <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-royal-600 text-white font-bold text-sm transition-colors">
+                    প্রবেশ করুন
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ADMIN DASHBOARD                                           -->
+    <!-- ========================================================= -->
+    <main id="adminDashboard" class="hidden flex-1 w-full flex-col">
+
+        <!-- Top Banner -->
+        <section class="relative w-full bg-gradient-to-br from-navy-950 via-navy-900 to-royal-700 text-white py-8 md:py-10 overflow-hidden no-print">
+            <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+            <div class="site-container relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-semibold mb-2">
+                        <i class="fa-solid fa-shield-halved"></i> ভূইয়া অফসেট প্রিন্টিং প্রেস • ম্যানেজমেন্ট
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-bold">অ্যাডমিন ড্যাশবোর্ড</h1>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="syncSheetsBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-rotate"></i> Google Sheets সিঙ্ক
+                    </button>
+                    <button id="lockAdminBtn" type="button" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-rose-600 text-white text-xs sm:text-sm font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i> লক করুন
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Content -->
+        <section class="site-container py-8 space-y-6 no-print">
+
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <p class="text-slate-500 text-xs font-semibold">নতুন অর্ডার রিকোয়েস্ট</p>
+                    <p id="statRequests" class="text-2xl font-bold text-royal-600 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <p class="text-slate-500 text-xs font-semibold">মোট ইনভয়েস</p>
+                    <p id="statOrders" class="text-2xl font-bold text-navy-900 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <p class="text-slate-500 text-xs font-semibold">মোট জমা</p>
+                    <p id="statPaid" class="text-2xl font-bold text-emerald-600 mt-1">৳ 0</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <p class="text-slate-500 text-xs font-semibold">মোট বকেয়া</p>
+                    <p id="statDue" class="text-2xl font-bold text-rose-600 mt-1">৳ 0</p>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm text-xs sm:text-sm font-bold">
+                <button type="button" data-tab="requests" class="admin-tab px-4 py-2.5 rounded-xl bg-royal-600 text-white">অর্ডার রিকোয়েস্ট</button>
+                <button type="button" data-tab="invoice" class="admin-tab px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100">ইনভয়েস তৈরি</button>
+                <button type="button" data-tab="orders" class="admin-tab px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100">ইনভয়েস লিস্ট</button>
+                <button type="button" data-tab="services" class="admin-tab px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100">সেবা ও ৮-ছবি এডিট</button>
+            </div>
+
+            <!-- TAB 1: Order Requests -->
+            <div id="tab-requests" class="admin-panel bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+                <h2 class="text-xl font-bold text-navy-900">কাস্টমার অর্ডার রিকোয়েস্ট</h2>
+                <div class="table-wrap">
+                    <table class="w-full text-sm text-left border-collapse min-w-[760px]">
+                        <thead>
+                            <tr class="bg-slate-100 text-navy-900 text-xs uppercase">
+                                <th class="p-3 rounded-tl-xl">তারিখ</th>
+                                <th class="p-3">কাস্টমার</th>
+                                <th class="p-3">আইটেম</th>
+                                <th class="p-3">পরিমাণ</th>
+                                <th class="p-3">পেমেন্ট</th>
+                                <th class="p-3">ঠিকানা</th>
+                                <th class="p-3 rounded-tr-xl text-right">অ্যাকশন</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTableBody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 2: Create Multi-Product Invoice -->
+            <div id="tab-invoice" class="admin-panel hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xl font-bold text-navy-900">নতুন ইনভয়েস / বিল তৈরি</h2>
+                    <span id="nextInvoicePreview" class="px-3.5 py-1.5 rounded-xl bg-blue-50 text-royal-700 text-xs font-bold border border-blue-200"></span>
+                </div>
+
+                <form id="invoiceForm" class="space-y-5 text-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ইনভয়েস নম্বর</label>
+                            <input type="text" id="invNo" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">তারিখ</label>
+                            <input type="date" id="invDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">কাস্টমারের নাম *</label>
+                            <input type="text" id="invCustomer" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">মোবাইল *</label>
+                            <input type="tel" id="invPhone" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ঠিকানা *</label>
+                            <input type="text" id="invAddress" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">কাজের স্ট্যাটাস</label>
+                            <select id="invStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white">
+                                <option value="ডিজাইন চলছে">ডিজাইন চলছে</option>
+                                <option value="প্রিন্টিং চলছে">প্রিন্টিং চলছে</option>
+                                <option value="প্রস্তুত / ডেলিভারির জন্য">প্রস্তুত / ডেলিভারির জন্য</option>
+                                <option value="সম্পন্ন">সম্পন্ন</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Multi-Product Rows -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-bold text-slate-700">প্রোডাক্ট / আইটেমসমূহ</label>
+                            <button type="button" id="addItemRowBtn" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-royal-600 text-white text-xs font-bold">
+                                + আইটেম যোগ করুন
+                            </button>
+                        </div>
+                        <div id="invoiceItemsWrap" class="space-y-2"></div>
+                    </div>
+
+                    <!-- Advance Payment & Totals -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">অগ্রিম / প্রথম জমা (৳)</label>
+                                <input type="number" id="invAdvance" min="0" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">পেমেন্ট মাধ্যম</label>
+                                <select id="invPayMethod" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white">
+                                    <option value="ক্যাশ">ক্যাশ</option>
+                                    <option value="বিকাশ">বিকাশ</option>
+                                    <option value="নগদ">নগদ</option>
+                                    <option value="রকেট">রকেট</option>
+                                    <option value="ব্যাংক">ব্যাংক</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5 text-sm flex flex-col justify-center">
+                            <div class="flex justify-between"><span>মোট টাকা:</span><strong id="invTotalPreview" class="text-navy-900 text-base">৳ 0</strong></div>
+                            <div class="flex justify-between"><span>বাকি টাকা:</span><strong id="invDuePreview" class="text-rose-600 text-base">৳ 0</strong></div>
+                            <p class="text-xs text-slate-600 pt-2 border-t border-slate-200">
+                                <strong>কথায়:</strong> <span id="invWordsPreview">শূন্য টাকা মাত্র</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-royal-600 hover:bg-navy-900 text-white font-bold">
+                        ইনভয়েস সংরক্ষণ করুন
+                    </button>
+                </form>
+            </div>
+
+            <!-- TAB 3: Orders List -->
+            <div id="tab-orders" class="admin-panel hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+                <h2 class="text-xl font-bold text-navy-900">সংরক্ষিত ইনভয়েসসমূহ</h2>
+                <div class="table-wrap">
+                    <table class="w-full text-sm text-left border-collapse min-w-[820px]">
+                        <thead>
+                            <tr class="bg-slate-100 text-navy-900 text-xs uppercase">
+                                <th class="p-3 rounded-tl-xl">ইনভয়েস</th>
+                                <th class="p-3">কাস্টমার</th>
+                                <th class="p-3">প্রোডাক্ট</th>
+                                <th class="p-3">মোট</th>
+                                <th class="p-3">বাকি</th>
+                                <th class="p-3">স্ট্যাটাস</th>
+                                <th class="p-3 rounded-tr-xl text-right">অ্যাকশন</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 4: Services & 8-Image Editor -->
+            <div id="tab-services" class="admin-panel hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h2 class="text-xl font-bold text-navy-900">সেবা ও ৮টি ছবির পাথ ম্যানেজমেন্ট</h2>
+                    <button id="addNewServiceBtn" type="button" class="px-4 py-2.5 rounded-xl bg-royal-600 hover:bg-navy-900 text-white text-xs sm:text-sm font-bold">
+                        + নতুন সেবা যোগ করুন
+                    </button>
+                </div>
+                <div id="adminServicesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- A5 CASH MEMO MODAL (A4-এর হাফ পেজ: Top / Bottom Half)    -->
+    <!-- ========================================================= -->
+    <div id="memoModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto">
+            <div class="bg-navy-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10">
+                <div class="flex items-center gap-3">
+                    <h3 class="font-bold text-base sm:text-lg">A5 ক্যাশ মেমো প্রিভিউ</h3>
+                    <select id="memoSlotSelect" class="px-3 py-1.5 rounded-lg bg-navy-800 border border-slate-700 text-xs font-bold text-amber-300">
+                        <option value="top">উপরের হাফ (Top Half)</option>
+                        <option value="bottom">নিচের হাফ (Bottom Half)</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="printMemoBtn" type="button" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-950 text-xs font-bold">
+                        <i class="fa-solid fa-print mr-1"></i> প্রিন্ট / PDF
+                    </button>
+                    <button id="closeMemoModal" type="button" class="px-3 py-2 rounded-lg bg-navy-800 hover:bg-rose-600 text-white text-xs font-bold">
+                        বন্ধ
+                    </button>
+                </div>
+            </div>
+            <div class="p-4 sm:p-6 bg-slate-100 overflow-x-auto">
+                <div id="memoModalPreview" class="mx-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Host (শুধু প্রিন্টের সময় A4 হাফ পেজে কাজ করবে) -->
+    <div id="memoPrintHost" class="hidden"></div>
+
+    <!-- Service Editor Modal -->
+    <div id="serviceModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+                <h3 id="serviceModalTitle" class="font-bold text-lg">সেবা এডিট</h3>
+                <button id="closeServiceModal" type="button" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="serviceForm" class="p-6 space-y-4 text-sm">
+                <input type="hidden" id="srvId">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">সেবার নাম *</label>
+                        <input type="text" id="srvName" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">ক্যাটাগরি</label>
+                        <input type="text" id="srvCategory" value="প্রিন্টিং" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">মূল্য / রেট</label>
+                        <input type="text" id="srvPrice" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">কোয়ালিটি</label>
+                        <input type="text" id="srvQuality" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">পিছ / পরিমাণ</label>
+                        <input type="text" id="srvPiece" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">বিবরণ</label>
+                    <textarea id="srvDesc" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-2">৮টি ছবির পাথ (images/...)</label>
+                    <div id="srvImagesInputs" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </div>
+                <label class="flex items-center gap-2 text-xs font-bold">
+                    <input type="checkbox" id="srvVisible" checked> কাস্টমার পেজে দেখান
+                </label>
+                <button type="submit" class="w-full py-3 rounded-xl bg-royal-600 hover:bg-navy-900 text-white font-bold">সেভ করুন</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- কমন Footer (shell.js থেকে রেন্ডার হবে) -->
+    <div id="site-footer"></div>
+
+    <script src="shell.js"></script>
+    <script>
+        let orders = [];
+        let requests = [];
+        let services = [];
+
+        function getMergedServices() {
+            const defaults = getDefaultServices();
+            const map = new Map();
+            defaults.forEach(s => map.set(String(s.id), { ...s }));
+            (services || []).forEach(s => {
+                if (!s || !s.id) return;
+                const existing = map.get(String(s.id)) || {};
+                const images = Array.from({ length: 8 }, (_, i) =>
+                    (Array.isArray(s.images) && s.images[i]) || existing.images?.[i] || `images/1-${i + 1}.jpg`
+                );
+                map.set(String(s.id), { ...existing, ...s, images });
+            });
+            return Array.from(map.values());
+        }
+
+        function calcOrderTotals(order) {
+            const total = Number(order.totalAmount || 0);
+            const paid = (order.payments || []).reduce((sum, p) => sum + Number(p.amount || 0), 0);
+            const due = Math.max(0, total - paid);
+            return { total, paid, due };
+        }
+
+        function updateStats() {
+            document.getElementById('statRequests').textContent = requests.length;
+            document.getElementById('statOrders').textContent = orders.length;
+            let totalPaid = 0;
+            let totalDue = 0;
+            orders.forEach(o => {
+                const t = calcOrderTotals(o);
+                totalPaid += t.paid;
+                totalDue += t.due;
+            });
+            document.getElementById('statPaid').textContent = formatBDT(totalPaid);
+            document.getElementById('statDue').textContent = formatBDT(totalDue);
+        }
+
+        function renderRequestsTable() {
+            const tbody = document.getElementById('requestsTableBody');
+            if (!requests.length) {
+                tbody.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-slate-400">কোনো অর্ডার রিকোয়েস্ট নেই</td></tr>';
+                return;
+            }
+            tbody.innerHTML = requests.map((r, i) => `
+                <tr>
+                    <td class="p-3 whitespace-nowrap">${escapeHtml(r.date || '')}</td>
+                    <td class="p-3"><strong>${escapeHtml(r.customerName || '')}</strong><br><span class="text-xs text-slate-500">${escapeHtml(r.phone || '')}</span></td>
+                    <td class="p-3 font-semibold text-navy-900">${escapeHtml(r.itemName || '')}</td>
+                    <td class="p-3">${escapeHtml(r.quantity || '-')}</td>
+                    <td class="p-3">${escapeHtml(r.paymentMethod || '-')}</td>
+                    <td class="p-3 max-w-[200px] truncate" title="${escapeHtml(r.address || '')}">${escapeHtml(r.address || '')}</td>
+                    <td class="p-3 text-right whitespace-nowrap space-x-1">
+                        <button type="button" data-convert="${i}" class="px-3 py-1.5 rounded-lg bg-royal-600 text-white text-xs font-bold">ইনভয়েস করুন</button>
+                        <button type="button" data-del-req="${i}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">মুছুন</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            tbody.querySelectorAll('[data-convert]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const req = requests[Number(btn.dataset.convert)];
+                    if (!req) return;
+                    switchTab('invoice');
+                    document.getElementById('invCustomer').value = req.customerName || '';
+                    document.getElementById('invPhone').value = req.phone || '';
+                    document.getElementById('invAddress').value = req.address || '';
+                    const wrap = document.getElementById('invoiceItemsWrap');
+                    wrap.innerHTML = '';
+                    addInvoiceItemRow(req.itemName || '', req.quantity || '১', 0);
+                    recalcInvoiceForm();
+                });
+            });
+
+            tbody.querySelectorAll('[data-del-req]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    requests.splice(Number(btn.dataset.delReq), 1);
+                    saveLocal(BOPP_STORAGE.REQUESTS, requests);
+                    renderRequestsTable();
+                    updateStats();
+                });
+            });
+        }
+
+        function addInvoiceItemRow(name = '', qty = '১', rate = 0) {
+            const wrap = document.getElementById('invoiceItemsWrap');
+            const row = document.createElement('div');
+            row.className = 'grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-slate-50 p-2.5 rounded-xl border border-slate-200';
+            row.innerHTML = `
+                <input type="text" placeholder="আইটেমের নাম" value="${escapeHtml(name)}" class="item-name sm:col-span-5 px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <input type="text" placeholder="পরিমাণ" value="${escapeHtml(qty)}" class="item-qty sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <input type="number" min="0" placeholder="টাকা" value="${Number(rate || 0)}" class="item-amount sm:col-span-3 px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold">
+                <button type="button" class="remove-item sm:col-span-2 py-2 rounded-lg bg-rose-50 text-rose-600 font-bold text-xs">বাদ দিন</button>
+            `;
+            row.querySelectorAll('input').forEach(inp => inp.addEventListener('input', recalcInvoiceForm));
+            row.querySelector('.remove-item').addEventListener('click', () => {
+                row.remove();
+                recalcInvoiceForm();
+            });
+            wrap.appendChild(row);
+        }
+
+        function recalcInvoiceForm() {
+            let total = 0;
+            document.querySelectorAll('#invoiceItemsWrap .item-amount').forEach(inp => {
+                total += Number(inp.value || 0);
+            });
+            const adv = Number(document.getElementById('invAdvance').value || 0);
+            const due = Math.max(0, total - adv);
+            document.getElementById('invTotalPreview').textContent = formatBDT(total);
+            document.getElementById('invDuePreview').textContent = formatBDT(due);
+            document.getElementById('invWordsPreview').textContent = numberToBanglaWords(total);
+        }
+
+        function renderOrdersTable() {
+            const tbody = document.getElementById('ordersTableBody');
+            if (!orders.length) {
+                tbody.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-slate-400">কোনো ইনভয়েস নেই</td></tr>';
+                return;
+            }
+            tbody.innerHTML = orders.map((o, i) => {
+                const t = calcOrderTotals(o);
+                const prod = Array.isArray(o.items) ? o.items.map(x => x.name).join(', ') : (o.product || '');
+                return `
+                    <tr>
+                        <td class="p-3 font-bold text-navy-900 whitespace-nowrap">${escapeHtml(o.invoiceNo)}</td>
+                        <td class="p-3">${escapeHtml(o.customerName || '')}<br><span class="text-xs text-slate-500">${escapeHtml(o.phone || '')}</span></td>
+                        <td class="p-3 max-w-[200px] truncate">${escapeHtml(prod)}</td>
+                        <td class="p-3 font-bold">${formatBDT(t.total)}</td>
+                        <td class="p-3 font-bold ${t.due === 0 ? 'text-emerald-600' : 'text-rose-600'}">${t.due === 0 ? 'PAID' : formatBDT(t.due)}</td>
+                        <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-royal-700">${escapeHtml(o.status || 'পেন্ডিং')}</span></td>
+                        <td class="p-3 text-right whitespace-nowrap space-x-1">
+                            <button type="button" data-memo="${i}" class="px-3 py-1.5 rounded-lg bg-amber-500 text-navy-950 text-xs font-bold">A5 মেমো</button>
+                            <button type="button" data-pay="${i}" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">+ জমা</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            tbody.querySelectorAll('[data-memo]').forEach(btn => {
+                btn.addEventListener('click', () => openMemoModal(orders[Number(btn.dataset.memo)]));
+            });
+
+            tbody.querySelectorAll('[data-pay]').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const order = orders[Number(btn.dataset.pay)];
+                    const amt = Number(prompt('নতুন জমার পরিমাণ (টাকায়):', '0') || 0);
+                    if (amt <= 0) return;
+                    order.payments = Array.isArray(order.payments) ? order.payments : [];
+                    order.payments.push({ date: todayISO(), amount: amt, method: 'ক্যাশ' });
+                    saveLocal(BOPP_STORAGE.ORDERS, orders);
+                    try { await boppApiPost('saveOrder', order); } catch (_) {}
+                    renderOrdersTable();
+                    updateStats();
+                    showToast('জমা আপডেট হয়েছে');
+                });
+            });
+        }
+
+        function buildMemoHtml(order, slot = 'top') {
+            const t = calcOrderTotals(order);
+            const items = Array.isArray(order.items) ? order.items : [];
+            const rowsHtml = items.length
+                ? items.map((it, idx) => `
+                    <tr>
+                        <td style="border:1px solid #cbd5e1;padding:4px 6px;">${idx + 1}</td>
+                        <td style="border:1px solid #cbd5e1;padding:4px 6px;">${escapeHtml(it.name || '')}</td>
+                        <td style="border:1px solid #cbd5e1;padding:4px 6px;text-align:center;">${escapeHtml(it.qty || '')}</td>
+                        <td style="border:1px solid #cbd5e1;padding:4px 6px;text-align:right;">${formatBDT(it.amount || 0)}</td>
+                    </tr>
+                `).join('')
+                : `<tr><td colspan="4" style="border:1px solid #cbd5e1;padding:6px;">${escapeHtml(order.product || '')}</td></tr>`;
+
+            const stampHtml = t.due === 0
+                ? `<div class="paid-stamp" style="position:absolute;right:18mm;bottom:24mm;padding:4px 14px;font-size:20px;font-weight:900;border-radius:6px;">PAID / পরিশোধিত</div>`
+                : '';
+
+            return `
+                <div id="cashMemoA5" class="cash-memo-a5 slot-${slot}">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f172a;padding-bottom:6px;margin-bottom:8px;">
+                        <div>
+                            <div style="font-size:18px;font-weight:700;color:#0f172a;">ভূইয়া অফসেট প্রিন্টিং প্রেস</div>
+                            <div style="font-size:11px;color:#475569;">South Side Of BIDC more, Vagger Para, Palash-1610, Narsingdi | +880 1725 324 370</div>
+                        </div>
+                        <div style="text-align:right;font-size:12px;">
+                            <div><strong>মেমো নং:</strong> ${escapeHtml(order.invoiceNo)}</div>
+                            <div><strong>তারিখ:</strong> ${escapeHtml(order.date || '')}</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;">
+                        <div><strong>কাস্টমার:</strong> ${escapeHtml(order.customerName || '')}</div>
+                        <div><strong>মোবাইল:</strong> ${escapeHtml(order.phone || '')}</div>
+                    </div>
+                    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px;">
+                        <thead>
+                            <tr style="background:#f1f5f9;">
+                                <th style="border:1px solid #cbd5e1;padding:4px 6px;width:40px;">নং</th>
+                                <th style="border:1px solid #cbd5e1;padding:4px 6px;text-align:left;">বিবরণ</th>
+                                <th style="border:1px solid #cbd5e1;padding:4px 6px;width:80px;">পরিমাণ</th>
+                                <th style="border:1px solid #cbd5e1;padding:4px 6px;width:100px;text-align:right;">টাকা</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rowsHtml}</tbody>
+                    </table>
+                    <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;">
+                        <div style="max-width:60%;"><strong>কথায়:</strong> ${escapeHtml(numberToBanglaWords(t.total))}</div>
+                        <div style="min-width:170px;">
+                            <div style="display:flex;justify-content:space-between;"><span>মোট:</span><strong>${formatBDT(t.total)}</strong></div>
+                            <div style="display:flex;justify-content:space-between;"><span>জমা:</span><strong>${formatBDT(t.paid)}</strong></div>
+                            <div style="display:flex;justify-content:space-between;border-top:1px solid #0f172a;margin-top:2px;padding-top:2px;"><span>বাকি:</span><strong>${formatBDT(t.due)}</strong></div>
+                        </div>
+                    </div>
+                    ${stampHtml}
+                </div>
+            `;
+        }
+
+        function openMemoModal(order) {
+            const slot = document.getElementById('memoSlotSelect').value;
+            document.getElementById('memoModalPreview').innerHTML = buildMemoHtml(order, slot);
+            document.getElementById('memoPrintHost').innerHTML = buildMemoHtml(order, slot);
+            document.getElementById('memoModal').dataset.invoiceNo = order.invoiceNo;
+            document.getElementById('memoModal').classList.remove('hidden');
+        }
+
+        function renderAdminServices() {
+            const merged = getMergedServices();
+            const wrap = document.getElementById('adminServicesList');
+            wrap.innerHTML = merged.map(srv => `
+                <div class="border border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${escapeHtml(srv.images?.[0] || 'images/1-1.jpg')}" alt="${escapeHtml(srv.name)}" class="w-14 h-14 rounded-xl object-cover bg-slate-100 shrink-0" onerror="this.onerror=null;this.src='images/social-1.jpg';">
+                        <div class="truncate">
+                            <p class="font-bold text-navy-900 truncate">${escapeHtml(srv.name)}</p>
+                            <p class="text-xs text-slate-500">${escapeHtml(srv.price || 'আলোচনা সাপেক্ষে')} • ${srv.visibleToCustomer === false ? 'লুকানো' : 'দৃশ্যমান'}</p>
+                        </div>
+                    </div>
+                    <button type="button" data-edit-srv="${escapeHtml(srv.id)}" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-royal-600 text-navy-900 hover:text-white text-xs font-bold shrink-0">
+                        এডিট
+                    </button>
+                </div>
+            `).join('');
+
+            wrap.querySelectorAll('[data-edit-srv]').forEach(btn => {
+                btn.addEventListener('click', () => openServiceModal(btn.dataset.editSrv));
+            });
+        }
+
+        function openServiceModal(id = '') {
+            const merged = getMergedServices();
+            const srv = id ? (merged.find(s => String(s.id) === String(id)) || {}) : {
+                id: 'SRV-CUSTOM-' + Date.now(),
+                name: '',
+                category: 'প্রিন্টিং',
+                price: 'আলোচনা সাপেক্ষে',
+                quality: 'স্ট্যান্ডার্ড অফসেট কোয়ালিটি',
+                piece: 'প্রয়োজন অনুযায়ী',
+                description: '',
+                images: Array.from({ length: 8 }, (_, i) => `images/custom-${i + 1}.jpg`),
+                visibleToCustomer: true
+            };
+
+            document.getElementById('serviceModalTitle').textContent = id ? 'সেবা এডিট করুন' : 'নতুন সেবা যোগ করুন';
+            document.getElementById('srvId').value = srv.id;
+            document.getElementById('srvName').value = srv.name || '';
+            document.getElementById('srvCategory').value = srv.category || 'প্রিন্টিং';
+            document.getElementById('srvPrice').value = srv.price || '';
+            document.getElementById('srvQuality').value = srv.quality || '';
+            document.getElementById('srvPiece').value = srv.piece || '';
+            document.getElementById('srvDesc').value = srv.description || '';
+            document.getElementById('srvVisible').checked = srv.visibleToCustomer !== false;
+
+            const inputsWrap = document.getElementById('srvImagesInputs');
+            inputsWrap.innerHTML = Array.from({ length: 8 }, (_, i) => `
+                <input type="text" data-img-idx="${i}" value="${escapeHtml(srv.images?.[i] || '')}" placeholder="images/..." class="px-3 py-2 rounded-lg border border-slate-300 text-xs">
+            `).join('');
+
+            document.getElementById('serviceModal').classList.remove('hidden');
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.admin-tab').forEach(btn => {
+                const active = btn.dataset.tab === tabName;
+                btn.className = active
+                    ? 'admin-tab px-4 py-2.5 rounded-xl bg-royal-600 text-white'
+                    : 'admin-tab px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100';
+            });
+            document.querySelectorAll('.admin-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+            });
+        }
+
+        function initInvoiceFormDefaults() {
+            document.getElementById('invDate').value = todayISO();
+            document.getElementById('invNo').value = getNextInvoiceNo(orders);
+            document.getElementById('nextInvoicePreview').textContent = `পরবর্তী নম্বর: ${getNextInvoiceNo(orders)}`;
+            document.getElementById('invoiceItemsWrap').innerHTML = '';
+            addInvoiceItemRow('', '১', 0);
+            recalcInvoiceForm();
+        }
+
+        async function loadAllData() {
+            orders = loadLocal(BOPP_STORAGE.ORDERS, []);
+            requests = loadLocal(BOPP_STORAGE.REQUESTS, []);
+            services = loadLocal(BOPP_STORAGE.SERVICES, []);
+
+            try {
+                const remote = await boppApiGet('all');
+                if (remote && remote.ok) {
+                    if (Array.isArray(remote.orders)) { orders = remote.orders; saveLocal(BOPP_STORAGE.ORDERS, orders); }
+                    if (Array.isArray(remote.orderRequests)) { requests = remote.orderRequests; saveLocal(BOPP_STORAGE.REQUESTS, requests); }
+                    if (Array.isArray(remote.services) && remote.services.length) { services = remote.services; saveLocal(BOPP_STORAGE.SERVICES, services); }
+                }
+            } catch (_) {}
+
+            updateStats();
+            renderRequestsTable();
+            renderOrdersTable();
+            renderAdminServices();
+            initInvoiceFormDefaults();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderShellHeader('admin');
+            renderShellFooter();
+
+            const pinGate = document.getElementById('pinGate');
+            const dash = document.getElementById('adminDashboard');
+
+            document.getElementById('pinForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (document.getElementById('pinInput').value.trim() === BOPP_ADMIN_PIN) {
+                    pinGate.classList.add('hidden');
+                    dash.classList.remove('hidden');
+                    loadAllData();
+                } else {
+                    showToast('ভুল পিন কোড', 'error');
+                }
+            });
+
+            document.getElementById('lockAdminBtn').addEventListener('click', () => {
+                dash.classList.add('hidden');
+                pinGate.classList.remove('hidden');
+                document.getElementById('pinInput').value = '';
+            });
+
+            document.querySelectorAll('.admin-tab').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            document.getElementById('addItemRowBtn').addEventListener('click', () => addInvoiceItemRow('', '১', 0));
+            document.getElementById('invAdvance').addEventListener('input', recalcInvoiceForm);
+
+            document.getElementById('invoiceForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const items = [];
+                let totalAmount = 0;
+                document.querySelectorAll('#invoiceItemsWrap > div').forEach(row => {
+                    const name = row.querySelector('.item-name').value.trim();
+                    const qty = row.querySelector('.item-qty').value.trim();
+                    const amount = Number(row.querySelector('.item-amount').value || 0);
+                    if (name || amount > 0) {
+                        items.push({ name: name || 'আইটেম', qty, amount });
+                        totalAmount += amount;
+                    }
+                });
+
+                const adv = Number(document.getElementById('invAdvance').value || 0);
+                const payMethod = document.getElementById('invPayMethod').value;
+                const invDate = document.getElementById('invDate').value;
+
+                const order = {
+                    invoiceNo: document.getElementById('invNo').value.trim(),
+                    date: invDate,
+                    customerName: document.getElementById('invCustomer').value.trim(),
+                    phone: document.getElementById('invPhone').value.trim(),
+                    address: document.getElementById('invAddress').value.trim(),
+                    status: document.getElementById('invStatus').value,
+                    items,
+                    totalAmount,
+                    payments: adv > 0 ? [{ date: invDate, amount: adv, method: payMethod }] : []
+                };
+
+                orders.unshift(order);
+                saveLocal(BOPP_STORAGE.ORDERS, orders);
+                try { await boppApiPost('saveOrder', order); } catch (_) {}
+
+                updateStats();
+                renderOrdersTable();
+                e.target.reset();
+                initInvoiceFormDefaults();
+                switchTab('orders');
+                showToast('ইনভয়েস সংরক্ষণ হয়েছে');
+            });
+
+            document.getElementById('memoSlotSelect').addEventListener('change', () => {
+                const invNo = document.getElementById('memoModal').dataset.invoiceNo;
+                const order = orders.find(o => o.invoiceNo === invNo);
+                if (order) openMemoModal(order);
+            });
+
+            document.getElementById('printMemoBtn').addEventListener('click', () => window.print());
+            document.getElementById('closeMemoModal').addEventListener('click', () => {
+                document.getElementById('memoModal').classList.add('hidden');
+            });
+
+            document.getElementById('addNewServiceBtn').addEventListener('click', () => openServiceModal(''));
+            document.getElementById('closeServiceModal').addEventListener('click', () => {
+                document.getElementById('serviceModal').classList.add('hidden');
+            });
+
+            document.getElementById('serviceForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const id = document.getElementById('srvId').value;
+                const images = Array.from(document.querySelectorAll('#srvImagesInputs input')).map(i => i.value.trim() || 'images/1-1.jpg');
+                const updated = {
+                    id,
+                    name: document.getElementById('srvName').value.trim(),
+                    category: document.getElementById('srvCategory').value.trim() || 'প্রিন্টিং',
+                    price: document.getElementById('srvPrice').value.trim(),
+                    quality: document.getElementById('srvQuality').value.trim(),
+                    piece: document.getElementById('srvPiece').value.trim(),
+                    description: document.getElementById('srvDesc').value.trim(),
+                    images,
+                    visibleToCustomer: document.getElementById('srvVisible').checked
+                };
+
+                const idx = services.findIndex(s => String(s.id) === String(id));
+                if (idx >= 0) services[idx] = updated;
+                else services.push(updated);
+
+                saveLocal(BOPP_STORAGE.SERVICES, services);
+                try { await boppApiPost('saveService', updated); } catch (_) {}
+
+                renderAdminServices();
+                document.getElementById('serviceModal').classList.add('hidden');
+                showToast('সেবা সেভ হয়েছে');
+            });
+
+            document.getElementById('syncSheetsBtn').addEventListener('click', async () => {
+                await loadAllData();
+                showToast('সিঙ্ক সম্পন্ন হয়েছে');
+            });
+        });
+    </script>
+</body>
+</html>
