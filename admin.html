@@ -80,11 +80,11 @@
         </div>
     </section>
 
-    <!-- NXTBN-LAYOUT SHELL (Navy / Royal Blue / Amber) -->
+    <!-- ADMIN SHELL -->
     <div id="adminShell" class="hidden w-full max-w-full min-w-0 min-h-screen flex no-print">
         <div id="sidebarBackdrop" class="hidden fixed inset-0 z-30 bg-slate-950/60 lg:hidden"></div>
 
-        <!-- Left Sidebar (nxtbn style) -->
+        <!-- Left Sidebar -->
         <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 max-w-[82vw] bg-navy-950 text-white border-r border-slate-800 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0">
             <div class="p-4 space-y-5 overflow-y-auto">
                 <div class="flex items-center justify-between gap-2">
@@ -120,7 +120,7 @@
                             <span id="badgeRequests" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-400 text-navy-950">0</span>
                         </button>
                         <button type="button" data-nav="services" class="nxt-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800">
-                            <i class="fa-solid fa-layer-group w-4 text-amber-400"></i> সেবা ও ৮-ছবি
+                            <i class="fa-solid fa-layer-group w-4 text-amber-400"></i> সেবা ও ৮টি ছবি
                         </button>
                         <button type="button" data-nav="toolbox" class="nxt-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800">
                             <i class="fa-solid fa-toolbox w-4 text-amber-400"></i> টুলবক্স
@@ -142,9 +142,8 @@
             </div>
         </aside>
 
-        <!-- Main Content Column -->
+        <!-- Main Column -->
         <div class="flex-1 min-w-0 max-w-full flex flex-col">
-            <!-- Top Bar (nxtbn style) -->
             <header class="sticky top-0 z-20 bg-navy-900 text-white border-b border-slate-800 px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <button id="openSidebarBtn" type="button" class="lg:hidden w-9 h-9 rounded-xl bg-navy-800 border border-slate-700 flex items-center justify-center shrink-0">
@@ -162,7 +161,7 @@
             </header>
 
             <main class="p-3 sm:p-6 space-y-5 w-full max-w-full min-w-0">
-                <!-- 4 KPI Cards (always visible on Dashboard) -->
+                <!-- 4 KPI Cards -->
                 <section class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
                     <div class="nxt-card p-3.5 sm:p-5 flex items-center justify-between gap-2">
                         <div class="min-w-0">
@@ -194,7 +193,7 @@
                     </div>
                 </section>
 
-                <!-- OVERVIEW PANEL (nxtbn Charts + Service Showcase) -->
+                <!-- OVERVIEW PANEL -->
                 <section id="panel-overview" class="space-y-5">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                         <div class="nxt-card p-4 sm:p-5 lg:col-span-8 space-y-3">
@@ -216,13 +215,13 @@
                     <div class="nxt-card p-4 sm:p-5 space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <h3 class="font-bold text-sm sm:text-base text-navy-900">প্রিন্টিং সেবাসমূহ</h3>
-                            <button type="button" data-nav="services" class="px-3 py-1.5 rounded-xl bg-royal-600 text-white text-xs font-bold">+ সেবা দেখুন</button>
+                            <button type="button" data-nav="services" class="px-3 py-1.5 rounded-xl bg-royal-600 text-white text-xs font-bold">+ সেবা এডিট করুন</button>
                         </div>
                         <div id="showcaseServicesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
                     </div>
                 </section>
 
-                <!-- CUSTOMERS & INVOICES PANEL (All requested columns) -->
+                <!-- CUSTOMERS & INVOICES PANEL -->
                 <section id="panel-customers" class="hidden nxt-card p-4 sm:p-6 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
@@ -300,41 +299,52 @@
                     </div>
                 </section>
 
-                <!-- SERVICES PANEL -->
-                <section id="panel-services" class="hidden nxt-card p-4 sm:p-6 space-y-3">
-                    <h3 class="font-bold text-base sm:text-lg text-navy-900">সেবা ও ৮-ছবি</h3>
-                    <div id="adminServicesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                <!-- SERVICES PANEL: শুধু ২০টি নাম দেখাবে -> ক্লিক করলে ৮টি ছবির নাম ও দাম এডিট -->
+                <section id="panel-services" class="hidden nxt-card p-4 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-navy-900">সেবা ও ৮টি ছবি (২০টি আইটেম)</h3>
+                            <p class="text-xs text-slate-500">যেকোনো নামের ওপর ক্লিক করে ওই সেবার ৮টি ছবির নাম, লিংক ও দাম পরিবর্তন করুন।</p>
+                        </div>
+                        <button id="addNewServiceBtn" type="button" class="px-4 py-2 rounded-xl bg-royal-600 hover:bg-navy-900 text-white text-xs font-bold">+ নতুন সেবা</button>
+                    </div>
+                    <!-- এখানে শুধু নামগুলো বাটন/কার্ড আকারে শো করবে -->
+                    <div id="adminServicesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
                 </section>
 
-                <!-- TOOLBOX PANEL (Profit & Expense Tracker) -->
+                <!-- TOOLBOX PANEL: প্রতি কাস্টমারের (ইনভয়েস অনুযায়ী) খরচ ও লাভ-লস হিসাব -->
                 <section id="panel-toolbox" class="hidden nxt-card p-4 sm:p-6 space-y-4">
                     <div>
                         <h3 class="font-bold text-base sm:text-lg text-navy-900">টুলবক্স</h3>
-                        <p class="text-xs text-slate-500">অভ্যন্তরীণ হিসাব ও খরচ সমন্বয়</p>
+                        <p class="text-xs text-slate-500">ইনভয়েস অনুযায়ী প্রতি কাস্টমারের খরচ ও লাভ-লস হিসাব</p>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                            <p class="text-xs text-slate-500 font-semibold">মোট আয় (জমা)</p>
-                            <p id="tbIncome" class="text-xl font-bold text-emerald-600 mt-1">৳ 0</p>
+                            <p class="text-xs text-slate-500 font-semibold">মোট ইনভয়েস বিল</p>
+                            <p id="tbTotalBill" class="text-xl font-bold text-navy-900 mt-1">৳ 0</p>
                         </div>
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                            <p class="text-xs text-slate-500 font-semibold">মোট খরচ</p>
-                            <p id="tbExpense" class="text-xl font-bold text-rose-600 mt-1">৳ 0</p>
+                            <p class="text-xs text-slate-500 font-semibold">মোট খরচ (সব কাস্টমার)</p>
+                            <p id="tbTotalCost" class="text-xl font-bold text-rose-600 mt-1">৳ 0</p>
                         </div>
                         <div class="p-4 rounded-2xl bg-navy-950 text-white">
-                            <p class="text-xs text-amber-300 font-semibold">নিট ব্যালেন্স</p>
-                            <p id="tbProfit" class="text-xl font-bold text-amber-400 mt-1">৳ 0</p>
+                            <p class="text-xs text-amber-300 font-semibold">মোট লাভ / লস</p>
+                            <p id="tbTotalProfit" class="text-xl font-bold text-amber-400 mt-1">৳ 0</p>
                         </div>
                     </div>
-                    <form id="toolboxExpenseForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-sm">
-                        <input type="text" id="tbNote" required placeholder="খরচের খাত (যেমন: কাগজ/প্লেট)" class="sm:col-span-2 px-3 py-2.5 rounded-xl border border-slate-300">
-                        <input type="number" id="tbAmount" required min="1" placeholder="টাকা" class="px-3 py-2.5 rounded-xl border border-slate-300 font-bold">
-                        <button type="submit" class="py-2.5 rounded-xl bg-navy-900 hover:bg-royal-600 text-white font-bold">খরচ যোগ করুন</button>
-                    </form>
                     <div class="table-wrap">
-                        <table class="w-full text-xs sm:text-sm text-left min-w-[480px]">
-                            <thead class="bg-slate-100 text-navy-900"><tr><th class="p-3">তারিখ</th><th class="p-3">বিবরণ</th><th class="p-3">টাকা</th><th class="p-3 text-right">অ্যাকশন</th></tr></thead>
-                            <tbody id="toolboxTableBody" class="divide-y divide-slate-100"></tbody>
+                        <table class="w-full text-xs sm:text-sm text-left min-w-[740px] border-collapse">
+                            <thead class="bg-navy-900 text-white">
+                                <tr>
+                                    <th class="p-3">ইনভয়েস</th>
+                                    <th class="p-3">কাস্টমারের নাম</th>
+                                    <th class="p-3 text-right">মোট বিল</th>
+                                    <th class="p-3 text-center">খরচ (টাকা)</th>
+                                    <th class="p-3 text-right">লাভ / লস</th>
+                                    <th class="p-3 text-center">সেভ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="toolboxTableBody" class="divide-y divide-slate-200"></tbody>
                         </table>
                     </div>
                 </section>
@@ -349,6 +359,40 @@
                     </form>
                 </section>
             </main>
+        </div>
+    </div>
+
+    <!-- SERVICE 8-IMAGE EDITOR MODAL (ক্লিক করলে ৮টি ছবির নাম, লিংক ও দাম এডিট) -->
+    <div id="serviceEditModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 no-print">
+        <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl">
+            <div class="bg-navy-900 text-white px-5 py-3.5 flex items-center justify-between sticky top-0 z-10">
+                <h3 id="srvEditTitle" class="font-bold text-sm sm:text-base">সেবা এডিট</h3>
+                <button id="closeSrvEditModal" type="button" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="serviceEditForm" class="p-4 sm:p-6 space-y-4 text-xs sm:text-sm">
+                <input type="hidden" id="editSrvId">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">সেবার নাম</label>
+                        <input type="text" id="editSrvName" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ডিফল্ট মূল্য / রেট</label>
+                        <input type="text" id="editSrvPrice" placeholder="যেমন: আলোচনা সাপেক্ষে" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-xs font-bold text-navy-900 mb-2">৮টি ছবির নাম, দাম ও ছবির পাথ/লিংক:</p>
+                    <div id="editSrvImagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                </div>
+
+                <label class="flex items-center gap-2 text-xs font-bold text-slate-700">
+                    <input type="checkbox" id="editSrvVisible" checked> কাস্টমার পেজে দেখান
+                </label>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-royal-600 hover:bg-navy-900 text-white font-bold">পরিবর্তন সংরক্ষণ করুন</button>
+            </form>
         </div>
     </div>
 
@@ -370,8 +414,8 @@
     <script src="shell.js"></script>
     <script>
         const ADMIN_AUTH_KEY = 'bopp_admin_auth_v1';
-        const TOOLBOX_EXP_KEY = 'bopp_toolbox_expenses_v1';
-        let orders = [], requests = [], services = [], toolboxExpenses = [];
+        const TOOLBOX_COSTS_KEY = 'bopp_toolbox_order_costs_v1';
+        let orders = [], requests = [], services = [], orderCosts = {};
         let revChart = null, stChart = null;
 
         const calcTotals = (o) => {
@@ -379,6 +423,18 @@
             const paid = (o.payments || []).reduce((s, p) => s + Number(p.amount || 0), 0);
             return { total, paid, due: Math.max(0, total - paid) };
         };
+
+        function getMergedServices() {
+            const defaults = getDefaultServices();
+            const map = new Map();
+            defaults.forEach(d => map.set(String(d.id), { ...d }));
+            (services || []).forEach(s => {
+                if (!s || !s.id) return;
+                const old = map.get(String(s.id)) || {};
+                map.set(String(s.id), { ...old, ...s });
+            });
+            return Array.from(map.values());
+        }
 
         function setSidebarOpen(open) {
             document.getElementById('sidebar').classList.toggle('-translate-x-full', !open);
@@ -391,7 +447,7 @@
                 customers: 'কাস্টমার লিস্ট',
                 invoice: 'ইনভয়েস তৈরি',
                 requests: 'অর্ডার রিকোয়েস্ট',
-                services: 'সেবা ও ৮-ছবি',
+                services: 'সেবা ও ৮টি ছবি',
                 toolbox: 'টুলবক্স',
                 settings: 'পেমেন্ট ও PIN'
             };
@@ -438,30 +494,70 @@
                 type: 'doughnut',
                 data: {
                     labels: ['জমা (Paid)', 'বকেয়া (Due)'],
-                    datasets: [{
-                        data: [paidSum || 1, dueSum || 0],
-                        backgroundColor: ['#0f172a', '#dc2626']
-                    }]
+                    datasets: [{ data: [paidSum || 1, dueSum || 0], backgroundColor: ['#0f172a', '#dc2626'] }]
                 },
                 options: { responsive: true, maintainAspectRatio: false, cutout: '66%' }
             });
         }
 
-        function renderShowcase() {
-            const merged = getDefaultServices().map(d => ({ ...d, ...(services.find(s => String(s.id) === String(d.id)) || {}) }));
+        // সেবা ও ৮টি ছবি: শুধু নাম দেখাবে, ক্লিক করলে ৮টি ছবির নাম ও দাম এডিট মোডাল খুলবে
+        function renderServicesNamesOnly() {
+            const merged = getMergedServices();
+
             document.getElementById('showcaseServicesGrid').innerHTML = merged.slice(0, 6).map(s => `
-                <div class="border border-slate-200 rounded-xl p-2 bg-white min-w-0">
+                <button type="button" data-open-srv="${escapeHtml(s.id)}" class="text-left border border-slate-200 hover:border-royal-600 rounded-xl p-2 bg-white min-w-0 transition-colors">
                     <img src="${escapeHtml(s.images?.[0] || 'images/1-1.jpg')}" class="w-full h-20 object-cover rounded-lg bg-slate-100 mb-1.5" onerror="this.onerror=null;this.src='images/social-1.jpg';">
                     <p class="text-[11px] font-bold text-navy-900 truncate">${escapeHtml(s.name)}</p>
-                    <p class="text-[10px] text-royal-600 font-semibold truncate">${escapeHtml(s.price || 'আলোচনা সাপেক্ষে')}</p>
-                </div>
+                </button>
             `).join('');
-            document.getElementById('adminServicesList').innerHTML = merged.map(s => `
-                <div class="border border-slate-200 rounded-xl p-3 flex items-center gap-3 bg-white">
-                    <img src="${escapeHtml(s.images?.[0] || 'images/1-1.jpg')}" class="w-12 h-12 rounded-lg object-cover bg-slate-100 shrink-0" onerror="this.onerror=null;this.src='images/social-1.jpg';">
-                    <div class="min-w-0"><p class="font-bold text-sm truncate">${escapeHtml(s.name)}</p><p class="text-xs text-slate-500">${escapeHtml(s.price || 'আলোচনা সাপেক্ষে')}</p></div>
-                </div>
+
+            document.getElementById('adminServicesList').innerHTML = merged.map((s, idx) => `
+                <button type="button" data-open-srv="${escapeHtml(s.id)}"
+                    class="w-full text-left px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-royal-600 transition-colors flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm text-navy-900 truncate">${idx + 1}. ${escapeHtml(s.name)}</span>
+                    <i class="fa-solid fa-pen-to-square text-royal-600 text-xs shrink-0"></i>
+                </button>
             `).join('');
+
+            document.querySelectorAll('[data-open-srv]').forEach(btn => {
+                btn.addEventListener('click', () => openServiceEditModal(btn.dataset.openSrv));
+            });
+        }
+
+        function openServiceEditModal(srvId) {
+            const merged = getMergedServices();
+            const srv = merged.find(s => String(s.id) === String(srvId)) || {
+                id: 'SRV-' + Date.now(),
+                name: 'নতুন সেবা',
+                price: 'আলোচনা সাপেক্ষে',
+                images: Array.from({ length: 8 }, () => ''),
+                imageNames: Array.from({ length: 8 }, (_, i) => `ছবি ${i + 1}`),
+                imagePrices: Array.from({ length: 8 }, () => ''),
+                visibleToCustomer: true
+            };
+
+            document.getElementById('srvEditTitle').textContent = `${srv.name} — ৮টি ছবির নাম ও দাম এডিট`;
+            document.getElementById('editSrvId').value = srv.id;
+            document.getElementById('editSrvName').value = srv.name || '';
+            document.getElementById('editSrvPrice').value = srv.price || '';
+            document.getElementById('editSrvVisible').checked = srv.visibleToCustomer !== false;
+
+            const grid = document.getElementById('editSrvImagesGrid');
+            grid.innerHTML = Array.from({ length: 8 }, (_, i) => {
+                const imgUrl = srv.images?.[i] || '';
+                const imgName = srv.imageNames?.[i] || `ছবি ${i + 1}`;
+                const imgPrice = srv.imagePrices?.[i] || '';
+                return `
+                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                        <p class="text-[11px] font-bold text-royal-700">স্লট #${i + 1}</p>
+                        <input type="text" data-img-name="${i}" value="${escapeHtml(imgName)}" placeholder="ছবির নাম (যেমন: ম্যাট কার্ড)" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+                        <input type="text" data-img-price="${i}" value="${escapeHtml(imgPrice)}" placeholder="দাম (যেমন: ৳ ৫০০ / ১০০০ পিছ)" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
+                        <input type="text" data-img-url="${i}" value="${escapeHtml(imgUrl)}" placeholder="ছবির পাথ / URL (images/1-${i + 1}.jpg)" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('serviceEditModal').classList.remove('hidden');
         }
 
         function renderCustomersInvoices(q = '') {
@@ -518,6 +614,67 @@
             });
         }
 
+        // টুলবক্স: ইনভয়েস অনুযায়ী প্রতি কাস্টমারের খরচ ও লাভ-লস হিসাব
+        function renderToolbox() {
+            orderCosts = loadLocal(TOOLBOX_COSTS_KEY, {});
+            let sumBill = 0, sumCost = 0;
+
+            const tbody = document.getElementById('toolboxTableBody');
+            tbody.innerHTML = orders.map((o) => {
+                const bill = Number(o.totalAmount || 0);
+                const cost = Number(orderCosts[o.invoiceNo] || 0);
+                const profit = bill - cost;
+                sumBill += bill;
+                sumCost += cost;
+
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-3 font-bold text-navy-900 whitespace-nowrap">${escapeHtml(o.invoiceNo)}</td>
+                        <td class="p-3 font-semibold">${escapeHtml(o.customerName || '')}</td>
+                        <td class="p-3 text-right font-bold whitespace-nowrap">${formatBDT(bill)}</td>
+                        <td class="p-3 text-center">
+                            <input type="number" min="0" data-cost-inv="${escapeHtml(o.invoiceNo)}" value="${cost}" class="w-28 px-2.5 py-1.5 rounded-lg border border-slate-300 text-center font-bold text-xs">
+                        </td>
+                        <td class="p-3 text-right font-bold whitespace-nowrap ${profit >= 0 ? 'text-emerald-600' : 'text-rose-600'}" data-profit-inv="${escapeHtml(o.invoiceNo)}">
+                            ${profit >= 0 ? 'লাভ: ' : 'লস: '}${formatBDT(Math.abs(profit))}
+                        </td>
+                        <td class="p-3 text-center">
+                            <button type="button" data-save-cost="${escapeHtml(o.invoiceNo)}" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-royal-600 text-white text-xs font-bold">সেভ</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-400">কোনো ইনভয়েস নেই</td></tr>';
+
+            const totalProfit = sumBill - sumCost;
+            document.getElementById('tbTotalBill').textContent = formatBDT(sumBill);
+            document.getElementById('tbTotalCost').textContent = formatBDT(sumCost);
+            document.getElementById('tbTotalProfit').textContent = (totalProfit >= 0 ? 'লাভ: ' : 'লস: ') + formatBDT(Math.abs(totalProfit));
+
+            tbody.querySelectorAll('[data-cost-inv]').forEach(inp => {
+                inp.addEventListener('input', () => {
+                    const inv = inp.dataset.costInv;
+                    const o = orders.find(x => x.invoiceNo === inv);
+                    const p = Number(o?.totalAmount || 0) - Number(inp.value || 0);
+                    const cell = tbody.querySelector(`[data-profit-inv="${inv}"]`);
+                    if (cell) {
+                        cell.textContent = (p >= 0 ? 'লাভ: ' : 'লস: ') + formatBDT(Math.abs(p));
+                        cell.className = `p-3 text-right font-bold whitespace-nowrap ${p >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+                    }
+                });
+            });
+
+            tbody.querySelectorAll('[data-save-cost]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const inv = btn.dataset.saveCost;
+                    const inp = tbody.querySelector(`[data-cost-inv="${inv}"]`);
+                    orderCosts[inv] = Number(inp?.value || 0);
+                    saveLocal(TOOLBOX_COSTS_KEY, orderCosts);
+                    renderToolbox();
+                    showToast(`${inv}-এর খরচ ও লাভ সেভ হয়েছে`);
+                });
+            });
+        }
+
         function renderRequests() {
             document.getElementById('requestsTableBody').innerHTML = requests.map((r, i) => `
                 <tr>
@@ -527,33 +684,6 @@
                     <td class="p-3 text-right"><button type="button" data-del-req="${i}" class="px-2.5 py-1 rounded bg-rose-50 text-rose-600 text-xs font-bold">মুছুন</button></td>
                 </tr>
             `).join('') || '<tr><td colspan="4" class="p-5 text-center text-slate-400">কোনো রিকোয়েস্ট নেই</td></tr>';
-        }
-
-        function renderToolbox() {
-            toolboxExpenses = loadLocal(TOOLBOX_EXP_KEY, []);
-            const paidSum = orders.reduce((s, o) => s + calcTotals(o).paid, 0);
-            const expSum = toolboxExpenses.reduce((s, x) => s + Number(x.amount || 0), 0);
-            document.getElementById('tbIncome').textContent = formatBDT(paidSum);
-            document.getElementById('tbExpense').textContent = formatBDT(expSum);
-            document.getElementById('tbProfit').textContent = formatBDT(paidSum - expSum);
-
-            const tbody = document.getElementById('toolboxTableBody');
-            tbody.innerHTML = toolboxExpenses.map((x, idx) => `
-                <tr>
-                    <td class="p-3 whitespace-nowrap">${escapeHtml(x.date || '')}</td>
-                    <td class="p-3">${escapeHtml(x.note || '')}</td>
-                    <td class="p-3 font-bold text-rose-600 whitespace-nowrap">${formatBDT(x.amount || 0)}</td>
-                    <td class="p-3 text-right"><button type="button" data-del-exp="${idx}" class="px-2.5 py-1 rounded bg-rose-50 text-rose-600 text-xs font-bold">মুছুন</button></td>
-                </tr>
-            `).join('') || '<tr><td colspan="4" class="p-5 text-center text-slate-400">কোনো খরচ যুক্ত হয়নি</td></tr>';
-
-            tbody.querySelectorAll('[data-del-exp]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    toolboxExpenses.splice(Number(btn.dataset.delExp), 1);
-                    saveLocal(TOOLBOX_EXP_KEY, toolboxExpenses);
-                    renderToolbox();
-                });
-            });
         }
 
         function openMemo(order) {
@@ -604,9 +734,10 @@
                 if (r?.ok) {
                     if (Array.isArray(r.orders)) { orders = r.orders; saveLocal(BOPP_STORAGE.ORDERS, orders); }
                     if (Array.isArray(r.orderRequests)) { requests = r.orderRequests; saveLocal(BOPP_STORAGE.REQUESTS, requests); }
+                    if (Array.isArray(r.services) && r.services.length) { services = r.services; saveLocal(BOPP_STORAGE.SERVICES, services); }
                 }
             } catch (_) {}
-            updateKPIs(); renderCharts(); renderShowcase(); renderCustomersInvoices(); renderRequests(); renderToolbox();
+            updateKPIs(); renderCharts(); renderServicesNamesOnly(); renderCustomersInvoices(); renderRequests(); renderToolbox();
             document.getElementById('invDate').value = todayISO();
             document.getElementById('invNo').value = getNextInvoiceNo(orders);
             document.getElementById('nextInvoicePreview').textContent = `Next: ${getNextInvoiceNo(orders)}`;
@@ -647,6 +778,39 @@
             document.getElementById('addItemRowBtn').addEventListener('click', addItemRow);
             document.getElementById('invAdvance').addEventListener('input', recalc);
 
+            // নতুন সেবা ও ৮টি ছবির এডিট সেভ
+            document.getElementById('addNewServiceBtn').addEventListener('click', () => openServiceEditModal('NEW'));
+            document.getElementById('closeSrvEditModal').addEventListener('click', () => document.getElementById('serviceEditModal').classList.add('hidden'));
+            document.getElementById('serviceEditForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const id = document.getElementById('editSrvId').value;
+                const images = [], imageNames = [], imagePrices = [];
+                for (let i = 0; i < 8; i++) {
+                    imageNames.push(document.querySelector(`[data-img-name="${i}"]`).value.trim());
+                    imagePrices.push(document.querySelector(`[data-img-price="${i}"]`).value.trim());
+                    images.push(document.querySelector(`[data-img-url="${i}"]`).value.trim());
+                }
+                const payload = {
+                    id,
+                    name: document.getElementById('editSrvName').value.trim(),
+                    price: document.getElementById('editSrvPrice').value.trim(),
+                    images,
+                    imageNames,
+                    imagePrices,
+                    visibleToCustomer: document.getElementById('editSrvVisible').checked
+                };
+                const list = getMergedServices();
+                const idx = list.findIndex(x => String(x.id) === String(id));
+                if (idx >= 0) list[idx] = { ...list[idx], ...payload };
+                else list.push(payload);
+                services = list;
+                saveLocal(BOPP_STORAGE.SERVICES, services);
+                try { await boppApiPost('saveService', payload); } catch (_) {}
+                document.getElementById('serviceEditModal').classList.add('hidden');
+                renderServicesNamesOnly();
+                showToast('সেবা ও ৮টি ছবির তথ্য সেভ হয়েছে!');
+            });
+
             document.getElementById('invoiceForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const items = []; let totalAmount = 0;
@@ -671,16 +835,6 @@
                 saveLocal(BOPP_STORAGE.ORDERS, orders);
                 try { await boppApiPost('saveOrder', order); } catch (_) {}
                 e.target.reset(); await loadData(); switchNav('customers'); showToast('ইনভয়েস সেভ হয়েছে');
-            });
-
-            document.getElementById('toolboxExpenseForm').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const note = document.getElementById('tbNote').value.trim();
-                const amount = Number(document.getElementById('tbAmount').value || 0);
-                if (!note || amount <= 0) return;
-                toolboxExpenses.unshift({ date: todayISO(), note, amount });
-                saveLocal(TOOLBOX_EXP_KEY, toolboxExpenses);
-                e.target.reset(); renderToolbox(); showToast('খরচ সংরক্ষণ হয়েছে');
             });
 
             document.getElementById('printMemoBtn').addEventListener('click', () => window.print());
