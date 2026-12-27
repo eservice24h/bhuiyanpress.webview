@@ -308,7 +308,6 @@
                         </div>
                         <button id="addNewServiceBtn" type="button" class="px-4 py-2 rounded-xl bg-royal-600 hover:bg-navy-900 text-white text-xs font-bold">+ নতুন সেবা</button>
                     </div>
-                    <!-- এখানে শুধু নামগুলো বাটন/কার্ড আকারে শো করবে -->
                     <div id="adminServicesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
                 </section>
 
@@ -350,7 +349,45 @@
                 </section>
 
                 <!-- SETTINGS PANEL -->
-                <section id="panel-settings" class="hidden nxt-card p-4 sm:p-6 space-y-4">
+                <section id="panel-settings" class="hidden nxt-card p-4 sm:p-6 space-y-6">
+                    <!-- ওয়ালেট ও ব্যাংক অ্যাকাউন্ট সেটিংস -->
+                    <form id="paymentSettingsForm" class="space-y-4 text-xs sm:text-sm pb-6 border-b border-slate-200">
+                        <div>
+                            <h3 class="font-bold text-base text-navy-900">ওয়ালেট ও ব্যাংক অ্যাকাউন্ট সেটিংস</h3>
+                            <p class="text-xs text-slate-500">বিকাশ, নগদ, রকেট ও ব্যাংকের আলাদা নম্বর/তথ্য সেভ করুন।</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-pink-50 border border-pink-200 space-y-2">
+                                <p class="font-bold text-pink-700 text-xs">বিকাশ (bKash)</p>
+                                <input type="text" id="payBkashNumber" placeholder="বিকাশ নাম্বার" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white">
+                                <input type="text" id="payBkashType" placeholder="টাইপ (Personal / Merchant)" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white">
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200 space-y-2">
+                                <p class="font-bold text-orange-700 text-xs">নগদ (Nagad)</p>
+                                <input type="text" id="payNagadNumber" placeholder="নগদ নাম্বার" class="w-full px-3 py-2 rounded-xl border border-orange-200 bg-white">
+                                <input type="text" id="payNagadType" placeholder="টাইপ (Personal / Merchant)" class="w-full px-3 py-2 rounded-xl border border-orange-200 bg-white">
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-200 space-y-2">
+                                <p class="font-bold text-purple-700 text-xs">রকেট (Rocket)</p>
+                                <input type="text" id="payRocketNumber" placeholder="রকেট নাম্বার" class="w-full px-3 py-2 rounded-xl border border-purple-200 bg-white">
+                                <input type="text" id="payRocketType" placeholder="টাইপ (Personal / Merchant)" class="w-full px-3 py-2 rounded-xl border border-purple-200 bg-white">
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <input type="text" id="payBankName" placeholder="ব্যাংকের নাম" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                            <input type="text" id="payBankAccName" placeholder="অ্যাকাউন্টের নাম" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                            <input type="text" id="payBankAccNo" placeholder="অ্যাকাউন্ট নম্বর" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                            <input type="text" id="payBankBranch" placeholder="শাখা ও রাউটিং" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                        </div>
+
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-royal-600 hover:bg-navy-900 text-white font-bold">
+                            পেমেন্ট তথ্য সেভ করুন
+                        </button>
+                    </form>
+
+                    <!-- PIN পরিবর্তন -->
                     <form id="pinChangeForm" class="space-y-3 max-w-md text-sm">
                         <h3 class="font-bold text-base text-navy-900">PIN পরিবর্তন</h3>
                         <input type="password" id="currentPinInput" required placeholder="বর্তমান PIN" class="w-full px-3 py-2.5 rounded-xl border border-slate-300">
@@ -675,6 +712,21 @@
             });
         }
 
+        function loadPaymentSettingsForm() {
+            if (typeof getPaymentMethodsData !== 'function') return;
+            const pm = getPaymentMethodsData();
+            document.getElementById('payBkashNumber').value = pm.bkash?.number || '';
+            document.getElementById('payBkashType').value = pm.bkash?.accountType || '';
+            document.getElementById('payNagadNumber').value = pm.nagad?.number || '';
+            document.getElementById('payNagadType').value = pm.nagad?.accountType || '';
+            document.getElementById('payRocketNumber').value = pm.rocket?.number || '';
+            document.getElementById('payRocketType').value = pm.rocket?.accountType || '';
+            document.getElementById('payBankName').value = pm.bank?.bankName || '';
+            document.getElementById('payBankAccName').value = pm.bank?.accountName || '';
+            document.getElementById('payBankAccNo').value = pm.bank?.accountNumber || '';
+            document.getElementById('payBankBranch').value = pm.bank?.branch || '';
+        }
+
         function renderRequests() {
             document.getElementById('requestsTableBody').innerHTML = requests.map((r, i) => `
                 <tr>
@@ -737,7 +789,7 @@
                     if (Array.isArray(r.services) && r.services.length) { services = r.services; saveLocal(BOPP_STORAGE.SERVICES, services); }
                 }
             } catch (_) {}
-            updateKPIs(); renderCharts(); renderServicesNamesOnly(); renderCustomersInvoices(); renderRequests(); renderToolbox();
+            updateKPIs(); renderCharts(); renderServicesNamesOnly(); renderCustomersInvoices(); renderRequests(); renderToolbox(); loadPaymentSettingsForm();
             document.getElementById('invDate').value = todayISO();
             document.getElementById('invNo').value = getNextInvoiceNo(orders);
             document.getElementById('nextInvoicePreview').textContent = `Next: ${getNextInvoiceNo(orders)}`;
@@ -840,6 +892,46 @@
             document.getElementById('printMemoBtn').addEventListener('click', () => window.print());
             document.getElementById('closeMemoModal').addEventListener('click', () => document.getElementById('memoModal').classList.add('hidden'));
             document.getElementById('syncSheetsBtn').addEventListener('click', async () => { await loadData(); showToast('Sync done'); });
+
+            // ওয়ালেট ও ব্যাংক তথ্য সেভ
+            document.getElementById('paymentSettingsForm')?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const current = (typeof getPaymentMethodsData === 'function')
+                    ? getPaymentMethodsData()
+                    : { bkash: {}, nagad: {}, rocket: {}, bank: {} };
+                const updated = {
+                    ...current,
+                    bkash: {
+                        ...current.bkash,
+                        number: document.getElementById('payBkashNumber').value.trim(),
+                        accountType: document.getElementById('payBkashType').value.trim()
+                    },
+                    nagad: {
+                        ...current.nagad,
+                        number: document.getElementById('payNagadNumber').value.trim(),
+                        accountType: document.getElementById('payNagadType').value.trim()
+                    },
+                    rocket: {
+                        ...current.rocket,
+                        number: document.getElementById('payRocketNumber').value.trim(),
+                        accountType: document.getElementById('payRocketType').value.trim()
+                    },
+                    bank: {
+                        ...current.bank,
+                        bankName: document.getElementById('payBankName').value.trim(),
+                        accountName: document.getElementById('payBankAccName').value.trim(),
+                        accountNumber: document.getElementById('payBankAccNo').value.trim(),
+                        branch: document.getElementById('payBankBranch').value.trim()
+                    }
+                };
+                const key = (typeof BOPP_STORAGE !== 'undefined' && BOPP_STORAGE.PAYMENT_METHODS)
+                    ? BOPP_STORAGE.PAYMENT_METHODS
+                    : 'bopp_payment_methods_v1';
+                saveLocal(key, updated);
+                try { await boppApiPost('savePaymentMethods', updated); } catch (_) {}
+                showToast('ওয়ালেট ও ব্যাংক তথ্য সেভ হয়েছে!');
+            });
+
             document.getElementById('pinChangeForm').addEventListener('submit', (e) => {
                 e.preventDefault();
                 if (document.getElementById('currentPinInput').value.trim() !== getAdminPin()) return showToast('বর্তমান PIN ভুল', 'error');
