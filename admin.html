@@ -16,8 +16,8 @@
                 extend: {
                     fontFamily: { sans: ['"Hind Siliguri"', 'sans-serif'] },
                     colors: {
-                        brand: { 50: '#f0fdf4', 100: '#dcfce7', 600: '#16a34a', 700: '#15803d' },
-                        ink: { 900: '#111827', 600: '#4b5563', 400: '#9ca3af' }
+                        navy: { 800: '#1e293b', 900: '#0f172a', 950: '#090e1a' },
+                        royal: { 600: '#2563eb', 700: '#1d4ed8' }
                     }
                 }
             }
@@ -25,85 +25,108 @@
     </script>
     <link rel="stylesheet" href="theme.css">
     <style>
-        .nxt-card { background: #fff; border: 1px solid #eef0f2; border-radius: 18px; box-shadow: 0 2px 12px rgba(17, 24, 39, 0.03); }
-        .nxt-nav-item.active { background: #ecfdf5; color: #15803d; font-weight: 700; }
+        html, body { max-width: 100%; overflow-x: hidden; }
+        .adm-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            min-width: 0;
+        }
+        .adm-card, .adm-card p, .adm-card h1, .adm-card h2, .adm-card h3, .adm-card span, .adm-card div {
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        .adm-nav-item.active {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            font-weight: 700;
+        }
     </style>
 </head>
-<body class="bg-[#f8f9fa] text-ink-900 min-h-screen flex">
+<body class="bg-slate-50 text-slate-800 min-h-screen w-full overflow-x-hidden flex">
 
     <!-- PIN LOCK GATE -->
-    <section id="pinGate" class="fixed inset-0 z-40 bg-[#f8f9fa] flex items-center justify-center px-4">
-        <div class="nxt-card p-8 max-w-sm w-full text-center space-y-5">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl border border-brand-100">
+    <section id="pinGate" class="fixed inset-0 z-40 bg-gradient-to-br from-navy-950 via-navy-900 to-royal-700 flex items-center justify-center px-4">
+        <div class="adm-card p-6 sm:p-8 max-w-sm w-full text-center space-y-5">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center text-2xl shadow">
                 <i class="fa-solid fa-shield-halved"></i>
             </div>
             <div>
-                <h1 class="text-2xl font-bold">অ্যাডমিন লগইন</h1>
-                <p class="text-xs text-ink-400 mt-1">ভূইয়া অফসেট প্রিন্টিং প্রেস • PIN দিয়ে প্রবেশ করুন</p>
+                <h1 class="text-xl sm:text-2xl font-bold text-navy-900">অ্যাডমিন লগইন</h1>
+                <p class="text-xs text-slate-500 mt-1">ভূইয়া অফসেট প্রিন্টিং প্রেস • PIN দিয়ে প্রবেশ করুন</p>
             </div>
             <form id="pinForm" class="space-y-3">
-                <input type="password" id="pinInput" inputmode="numeric" required placeholder="PIN কোড" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-center text-lg font-bold tracking-widest focus:outline-none focus:border-brand-600">
-                <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition">
+                <input type="password" id="pinInput" inputmode="numeric" required placeholder="PIN কোড" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-base sm:text-lg font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-royal-600">
+                <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-royal-600 text-white font-bold text-sm transition-colors">
                     ড্যাশবোর্ডে প্রবেশ করুন
                 </button>
             </form>
         </div>
     </section>
 
-    <!-- NXTBN-STYLE SHELL -->
-    <div id="adminShell" class="hidden w-full min-h-screen flex no-print">
+    <!-- ADMIN SHELL (Navy/Royal/Amber) -->
+    <div id="adminShell" class="hidden w-full min-w-0 min-h-screen flex no-print">
+        <!-- Mobile Backdrop -->
+        <div id="sidebarBackdrop" class="hidden fixed inset-0 z-30 bg-slate-950/60 lg:hidden"></div>
+
         <!-- Sidebar -->
-        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-64 bg-white border-r border-gray-100 flex flex-col justify-between transition-transform -translate-x-full lg:translate-x-0">
-            <div class="p-5 space-y-6 overflow-y-auto">
-                <div class="flex items-center justify-between">
-                    <a href="index.html" class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold">B</div>
-                        <div>
-                            <div class="font-bold text-base leading-none">BhuiyanPress</div>
-                            <div class="text-[10px] text-ink-400 mt-0.5">Offset Admin Suite</div>
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 max-w-[82vw] bg-navy-950 text-white border-r border-slate-800 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0">
+            <div class="p-4 sm:p-5 space-y-6 overflow-y-auto min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                    <a href="index.html" class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-navy-950 flex items-center justify-center font-bold shrink-0">
+                            <i class="fa-solid fa-print"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-bold text-sm sm:text-base leading-tight truncate">ভূইয়া প্রেস</div>
+                            <div class="text-[10px] text-amber-400 truncate">Offset Admin</div>
                         </div>
                     </a>
-                    <button id="closeSidebarBtn" type="button" class="lg:hidden text-ink-400"><i class="fa-solid fa-xmark"></i></button>
+                    <button id="closeSidebarBtn" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-navy-800 shrink-0">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
                 </div>
 
                 <div>
-                    <p class="px-3 text-[11px] font-semibold tracking-wider text-ink-400 uppercase mb-2">MENU</p>
-                    <nav class="space-y-1 text-sm">
-                        <button type="button" data-nav="overview" class="nxt-nav-item active w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-ink-600 hover:bg-gray-50">
-                            <span class="flex items-center gap-3"><i class="fa-solid fa-table-cells-large w-4"></i> Dashboard</span>
+                    <p class="px-3 text-[11px] font-semibold tracking-wider text-slate-400 uppercase mb-2">মেনু</p>
+                    <nav class="space-y-1 text-xs sm:text-sm">
+                        <button type="button" data-nav="overview" class="adm-nav-item active w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800">
+                            <span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid fa-table-cells-large w-4 text-amber-400 shrink-0"></i><span class="truncate">ড্যাশবোর্ড</span></span>
                         </button>
-                        <button type="button" data-nav="requests" class="nxt-nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-ink-600 hover:bg-gray-50">
-                            <span class="flex items-center gap-3"><i class="fa-solid fa-inbox w-4"></i> Requests</span>
-                            <span id="badgeRequests" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-ink-900 text-white">0</span>
+                        <button type="button" data-nav="requests" class="adm-nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800">
+                            <span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid fa-inbox w-4 text-amber-400 shrink-0"></i><span class="truncate">রিকোয়েস্ট</span></span>
+                            <span id="badgeRequests" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-400 text-navy-950 shrink-0">0</span>
                         </button>
-                        <button type="button" data-nav="invoice" class="nxt-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-ink-600 hover:bg-gray-50">
-                            <i class="fa-solid fa-file-circle-plus w-4"></i> Create Invoice
+                        <button type="button" data-nav="invoice" class="adm-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800">
+                            <i class="fa-solid fa-file-circle-plus w-4 text-amber-400 shrink-0"></i><span class="truncate">ইনভয়েস তৈরি</span>
                         </button>
-                        <button type="button" data-nav="orders" class="nxt-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-ink-600 hover:bg-gray-50">
-                            <i class="fa-solid fa-receipt w-4"></i> Invoices
+                        <button type="button" data-nav="orders" class="adm-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800">
+                            <i class="fa-solid fa-receipt w-4 text-amber-400 shrink-0"></i><span class="truncate">ইনভয়েস লিস্ট</span>
                         </button>
-                        <button type="button" data-nav="customers" class="nxt-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-ink-600 hover:bg-gray-50">
-                            <i class="fa-solid fa-users w-4"></i> Customers
+                        <button type="button" data-nav="customers" class="adm-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800">
+                            <i class="fa-solid fa-users w-4 text-amber-400 shrink-0"></i><span class="truncate">কাস্টমার লিস্ট</span>
                         </button>
-                        <button type="button" data-nav="services" class="nxt-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-ink-600 hover:bg-gray-50">
-                            <i class="fa-solid fa-layer-group w-4"></i> Services (8-Img)
+                        <button type="button" data-nav="services" class="adm-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800">
+                            <i class="fa-solid fa-layer-group w-4 text-amber-400 shrink-0"></i><span class="truncate">সেবা ও ৮-ছবি</span>
                         </button>
-                        <button type="button" data-nav="team" class="nxt-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-ink-600 hover:bg-gray-50">
-                            <i class="fa-solid fa-id-badge w-4"></i> Team (5+)
+                        <button type="button" data-nav="team" class="adm-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800">
+                            <i class="fa-solid fa-id-badge w-4 text-amber-400 shrink-0"></i><span class="truncate">টিম প্রোফাইল</span>
                         </button>
-                        <button type="button" data-nav="settings" class="nxt-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-ink-600 hover:bg-gray-50">
-                            <i class="fa-solid fa-sliders w-4"></i> Payment & PIN
+                        <button type="button" data-nav="settings" class="adm-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800">
+                            <i class="fa-solid fa-sliders w-4 text-amber-400 shrink-0"></i><span class="truncate">পেমেন্ট ও PIN</span>
                         </button>
                     </nav>
                 </div>
             </div>
 
-            <div class="p-4 border-t border-gray-100 space-y-1.5 text-sm">
-                <button id="syncSheetsBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-brand-700 hover:bg-brand-50 font-medium">
-                    <i class="fa-solid fa-rotate w-4"></i> Sheets Sync
+            <div class="p-4 border-t border-slate-800 space-y-1.5 text-xs sm:text-sm">
+                <button id="syncSheetsBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-amber-300 hover:bg-navy-800 font-semibold">
+                    <i class="fa-solid fa-rotate w-4 shrink-0"></i><span class="truncate">Google Sheets সিঙ্ক</span>
                 </button>
-                <button id="lockAdminBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 font-medium">
-                    <i class="fa-solid fa-right-from-bracket w-4"></i> Lock Admin
+                <button id="lockAdminBtn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-rose-400 hover:bg-navy-800 font-semibold">
+                    <i class="fa-solid fa-right-from-bracket w-4 shrink-0"></i><span class="truncate">লক করুন</span>
                 </button>
             </div>
         </aside>
@@ -111,118 +134,122 @@
         <!-- Main Column -->
         <div class="flex-1 min-w-0 flex flex-col">
             <!-- Top Bar -->
-            <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100 px-5 lg:px-8 h-16 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-3">
-                    <button id="openSidebarBtn" type="button" class="lg:hidden w-9 h-9 rounded-xl border border-gray-200 flex items-center justify-center">
+            <header class="sticky top-0 z-20 bg-navy-900/95 backdrop-blur border-b border-slate-800 text-white px-3 sm:px-6 h-16 flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <button id="openSidebarBtn" type="button" aria-label="মেনু" class="lg:hidden w-9 h-9 rounded-xl bg-navy-800 border border-slate-700 flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-bars"></i>
                     </button>
-                    <h2 id="pageTitle" class="text-lg font-bold">Hi, Admin</h2>
+                    <h2 id="pageTitle" class="text-sm sm:text-lg font-bold truncate">ড্যাশবোর্ড</h2>
                 </div>
 
-                <div class="flex items-center gap-3 flex-1 max-w-md justify-end">
+                <div class="flex items-center gap-2 sm:gap-3 flex-1 max-w-md justify-end min-w-0">
                     <div class="relative w-full hidden sm:block">
-                        <i class="fa-solid fa-magnifying-glass text-ink-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input id="globalSearchInput" type="text" placeholder="Search invoice, customer, phone..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-[#f8f9fa] border border-gray-100 text-xs focus:outline-none focus:border-brand-600">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input id="globalSearchInput" type="text" placeholder="ইনভয়েস, নাম বা মোবাইল..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-navy-800 border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
                     </div>
-                    <div class="flex items-center gap-2.5 pl-2 border-l border-gray-100 shrink-0">
-                        <div class="w-9 h-9 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center text-sm">A</div>
+                    <div class="flex items-center gap-2 pl-2 border-l border-slate-700 shrink-0">
+                        <div class="w-8 h-8 rounded-full bg-amber-400 text-navy-950 font-bold flex items-center justify-center text-xs">A</div>
                         <div class="hidden md:block leading-tight">
-                            <div class="text-xs font-bold">Bhuiyan Press</div>
-                            <div class="text-[10px] text-ink-400">Managing Admin</div>
+                            <div class="text-xs font-bold">অ্যাডমিন</div>
+                            <div class="text-[10px] text-slate-400">Bhuiyan Press</div>
                         </div>
                     </div>
                 </div>
             </header>
 
             <!-- Workspace -->
-            <main class="p-5 lg:p-8 space-y-6">
+            <main class="p-3 sm:p-6 lg:p-8 space-y-5 min-w-0">
                 <!-- 4 KPI Cards -->
-                <section class="grid grid-cols-2 xl:grid-cols-4 gap-4">
-                    <div class="nxt-card p-5 flex items-center justify-between">
-                        <div>
-                            <p class="text-xs text-ink-400 font-medium">Total Paid</p>
-                            <p id="statPaid" class="text-2xl font-bold mt-1">৳ 0</p>
-                            <p class="text-[11px] text-brand-600 mt-1">Collected amount</p>
+                <section class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="adm-card p-4 sm:p-5 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">মোট জমা</p>
+                            <p id="statPaid" class="text-lg sm:text-2xl font-bold text-emerald-600 mt-1">৳ 0</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">আদায়কৃত টাকা</p>
                         </div>
-                        <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center"><i class="fa-solid fa-wallet"></i></div>
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-wallet"></i></div>
                     </div>
-                    <div class="nxt-card p-5 flex items-center justify-between">
-                        <div>
-                            <p class="text-xs text-ink-400 font-medium">Total Invoices</p>
-                            <p id="statOrders" class="text-2xl font-bold mt-1">0</p>
-                            <p class="text-[11px] text-ink-400 mt-1">Active bills</p>
+                    <div class="adm-card p-4 sm:p-5 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">মোট ইনভয়েস</p>
+                            <p id="statOrders" class="text-lg sm:text-2xl font-bold text-navy-900 mt-1">0</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">সংরক্ষিত বিল</p>
                         </div>
-                        <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-file-invoice"></i></div>
                     </div>
-                    <div class="nxt-card p-5 flex items-center justify-between">
-                        <div>
-                            <p class="text-xs text-ink-400 font-medium">Total Due</p>
-                            <p id="statDue" class="text-2xl font-bold mt-1">৳ 0</p>
-                            <p class="text-[11px] text-rose-500 mt-1">Pending balance</p>
+                    <div class="adm-card p-4 sm:p-5 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">মোট বকেয়া</p>
+                            <p id="statDue" class="text-lg sm:text-2xl font-bold text-rose-600 mt-1">৳ 0</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">পেন্ডিং ব্যালেন্স</p>
                         </div>
-                        <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-clock"></i></div>
+                        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-clock"></i></div>
                     </div>
-                    <div class="nxt-card p-5 flex items-center justify-between">
-                        <div>
-                            <p class="text-xs text-ink-400 font-medium">New Requests</p>
-                            <p id="statRequests" class="text-2xl font-bold mt-1">0</p>
-                            <p class="text-[11px] text-amber-600 mt-1">Customer leads</p>
+                    <div class="adm-card p-4 sm:p-5 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">নতুন রিকোয়েস্ট</p>
+                            <p id="statRequests" class="text-lg sm:text-2xl font-bold text-royal-600 mt-1">0</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">কাস্টমার অর্ডার</p>
                         </div>
-                        <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-bell"></i></div>
+                        <div class="w-10 h-10 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-bell"></i></div>
                     </div>
                 </section>
 
-                <!-- Overview Charts (visible on Dashboard tab) -->
-                <section id="panel-overview" class="space-y-6">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                        <div class="nxt-card p-5 lg:col-span-8 space-y-3">
-                            <div class="flex items-center justify-between">
-                                <h3 class="font-bold text-base">Revenue & Billing Overview</h3>
-                                <span class="text-xs text-ink-400">Live local + sheet data</span>
+                <!-- Overview Panel -->
+                <section id="panel-overview" class="space-y-5 min-w-0">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+                        <div class="adm-card p-4 sm:p-5 lg:col-span-8 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-sm sm:text-base text-navy-900">আয় ও বিল ওভারভিউ</h3>
+                                <span class="text-[11px] text-slate-400">লাইভ হিসাব</span>
                             </div>
-                            <div class="h-64"><canvas id="revenueChart"></canvas></div>
+                            <div class="h-56 sm:h-64"><canvas id="revenueChart"></canvas></div>
                         </div>
-                        <div class="nxt-card p-5 lg:col-span-4 space-y-3">
-                            <div class="flex items-center justify-between">
-                                <h3 class="font-bold text-base">Order Status</h3>
-                                <span class="text-xs text-ink-400">Breakdown</span>
+                        <div class="adm-card p-4 sm:p-5 lg:col-span-4 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-sm sm:text-base text-navy-900">অর্ডার স্ট্যাটাস</h3>
+                                <span class="text-[11px] text-slate-400">ব্রেকডাউন</span>
                             </div>
-                            <div class="h-64 flex items-center justify-center"><canvas id="statusChart"></canvas></div>
+                            <div class="h-56 sm:h-64 flex items-center justify-center"><canvas id="statusChart"></canvas></div>
                         </div>
                     </div>
 
-                    <!-- Top Services Strip (nxtbn "Most Selling Product" style) -->
-                    <div class="nxt-card p-5 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-bold text-base">Printing Services Showcase</h3>
-                            <button id="quickAddServiceBtn" type="button" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">+ Add Service</button>
+                    <div class="adm-card p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-bold text-sm sm:text-base text-navy-900">জনপ্রিয় প্রিন্টিং সেবাসমূহ</h3>
+                            <button id="quickAddServiceBtn" type="button" class="px-3.5 py-2 rounded-xl bg-royal-600 hover:bg-navy-900 text-white text-xs font-bold">+ সেবা ম্যানেজ</button>
                         </div>
-                        <div id="showcaseServicesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+                        <div id="showcaseServicesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3"></div>
                     </div>
                 </section>
 
                 <!-- Requests Panel -->
-                <section id="panel-requests" class="hidden nxt-card p-6 space-y-4">
-                    <h3 class="font-bold text-lg">কাস্টমার অর্ডার রিকোয়েস্ট</h3>
-                    <div class="table-wrap"><table class="w-full text-sm text-left min-w-[720px]"><thead class="bg-gray-50 text-xs text-ink-600"><tr><th class="p-3">তারিখ</th><th class="p-3">কাস্টমার</th><th class="p-3">আইটেম</th><th class="p-3">পরিমাণ</th><th class="p-3">ঠিকানা</th><th class="p-3 text-right">অ্যাকশন</th></tr></thead><tbody id="requestsTableBody" class="divide-y divide-gray-100"></tbody></table></div>
+                <section id="panel-requests" class="hidden adm-card p-4 sm:p-6 space-y-4">
+                    <h3 class="font-bold text-base sm:text-lg text-navy-900">কাস্টমার অর্ডার রিকোয়েস্ট</h3>
+                    <div class="table-wrap">
+                        <table class="w-full text-xs sm:text-sm text-left min-w-[680px]">
+                            <thead class="bg-slate-100 text-navy-900"><tr><th class="p-3">তারিখ</th><th class="p-3">কাস্টমার</th><th class="p-3">আইটেম</th><th class="p-3">পরিমাণ</th><th class="p-3">ঠিকানা</th><th class="p-3 text-right">অ্যাকশন</th></tr></thead>
+                            <tbody id="requestsTableBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- Create Invoice Panel -->
-                <section id="panel-invoice" class="hidden nxt-card p-6 space-y-5">
-                    <div class="flex items-center justify-between">
-                        <h3 class="font-bold text-lg">নতুন ইনভয়েস তৈরি</h3>
-                        <span id="nextInvoicePreview" class="px-3 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-bold"></span>
+                <section id="panel-invoice" class="hidden adm-card p-4 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-base sm:text-lg text-navy-900">নতুন ইনভয়েস তৈরি</h3>
+                        <span id="nextInvoicePreview" class="px-3 py-1 rounded-lg bg-blue-50 text-royal-700 text-xs font-bold border border-blue-200"></span>
                     </div>
-                    <form id="invoiceForm" class="space-y-4 text-sm">
+                    <form id="invoiceForm" class="space-y-4 text-xs sm:text-sm">
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                            <input type="text" id="invNo" required class="px-3.5 py-2.5 rounded-xl border bg-gray-50 font-bold">
-                            <input type="date" id="invDate" required class="px-3.5 py-2.5 rounded-xl border">
-                            <input type="text" id="invCustomer" required placeholder="কাস্টমারের নাম *" class="px-3.5 py-2.5 rounded-xl border">
-                            <input type="tel" id="invPhone" required placeholder="মোবাইল *" class="px-3.5 py-2.5 rounded-xl border">
+                            <input type="text" id="invNo" required class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold">
+                            <input type="date" id="invDate" required class="px-3 py-2.5 rounded-xl border border-slate-300">
+                            <input type="text" id="invCustomer" required placeholder="কাস্টমারের নাম *" class="px-3 py-2.5 rounded-xl border border-slate-300">
+                            <input type="tel" id="invPhone" required placeholder="মোবাইল *" class="px-3 py-2.5 rounded-xl border border-slate-300">
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <input type="text" id="invAddress" required placeholder="ঠিকানা *" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border">
-                            <select id="invStatus" class="px-3.5 py-2.5 rounded-xl border bg-white">
+                            <input type="text" id="invAddress" required placeholder="ঠিকানা *" class="sm:col-span-2 px-3 py-2.5 rounded-xl border border-slate-300">
+                            <select id="invStatus" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
                                 <option value="ডিজাইন চলছে">ডিজাইন চলছে</option>
                                 <option value="প্রিন্টিং চলছে">প্রিন্টিং চলছে</option>
                                 <option value="প্রস্তুত / ডেলিভারির জন্য">প্রস্তুত / ডেলিভারির জন্য</option>
@@ -231,79 +258,89 @@
                         </div>
                         <div class="space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-ink-600">আইটেমসমূহ</span>
-                                <button type="button" id="addItemRowBtn" class="px-3 py-1.5 rounded-lg bg-ink-900 text-white text-xs font-bold">+ আইটেম</button>
+                                <span class="text-xs font-bold text-slate-700">আইটেমসমূহ</span>
+                                <button type="button" id="addItemRowBtn" class="px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-bold">+ আইটেম</button>
                             </div>
                             <div id="invoiceItemsWrap" class="space-y-2"></div>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-2xl">
-                            <div class="grid grid-cols-2 gap-3">
-                                <input type="number" id="invAdvance" min="0" value="0" placeholder="অগ্রিম জমা" class="px-3 py-2 rounded-xl border bg-white font-bold">
-                                <select id="invPayMethod" class="px-3 py-2 rounded-xl border bg-white">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input type="number" id="invAdvance" min="0" value="0" placeholder="অগ্রিম জমা" class="px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+                                <select id="invPayMethod" class="px-3 py-2 rounded-xl border border-slate-300 bg-white">
                                     <option value="ক্যাশ">ক্যাশ</option><option value="বিকাশ">বিকাশ</option><option value="নগদ">নগদ</option><option value="রকেট">রকেট</option><option value="ব্যাংক">ব্যাংক</option>
                                 </select>
                             </div>
-                            <div class="text-sm space-y-1">
+                            <div class="text-xs sm:text-sm space-y-1">
                                 <div class="flex justify-between"><span>মোট:</span><strong id="invTotalPreview">৳ 0</strong></div>
                                 <div class="flex justify-between"><span>বাকি:</span><strong id="invDuePreview" class="text-rose-600">৳ 0</strong></div>
-                                <div class="text-xs text-ink-600">কথায়: <span id="invWordsPreview">শূন্য টাকা মাত্র</span></div>
+                                <div class="text-slate-600">কথায়: <span id="invWordsPreview">শূন্য টাকা মাত্র</span></div>
                             </div>
                         </div>
-                        <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold">ইনভয়েস সংরক্ষণ করুন</button>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-royal-600 hover:bg-navy-900 text-white font-bold">ইনভয়েস সংরক্ষণ করুন</button>
                     </form>
                 </section>
 
                 <!-- Orders Panel -->
-                <section id="panel-orders" class="hidden nxt-card p-6 space-y-4">
-                    <h3 class="font-bold text-lg">সংরক্ষিত ইনভয়েস</h3>
-                    <div class="table-wrap"><table class="w-full text-sm text-left min-w-[780px]"><thead class="bg-gray-50 text-xs text-ink-600"><tr><th class="p-3">ইনভয়েস</th><th class="p-3">কাস্টমার</th><th class="p-3">আইটেম</th><th class="p-3">মোট</th><th class="p-3">বাকি</th><th class="p-3">স্ট্যাটাস</th><th class="p-3 text-right">অ্যাকশন</th></tr></thead><tbody id="ordersTableBody" class="divide-y divide-gray-100"></tbody></table></div>
+                <section id="panel-orders" class="hidden adm-card p-4 sm:p-6 space-y-4">
+                    <h3 class="font-bold text-base sm:text-lg text-navy-900">সংরক্ষিত ইনভয়েস</h3>
+                    <div class="table-wrap">
+                        <table class="w-full text-xs sm:text-sm text-left min-w-[740px]">
+                            <thead class="bg-slate-100 text-navy-900"><tr><th class="p-3">ইনভয়েস</th><th class="p-3">কাস্টমার</th><th class="p-3">আইটেম</th><th class="p-3">মোট</th><th class="p-3">বাকি</th><th class="p-3">স্ট্যাটাস</th><th class="p-3 text-right">অ্যাকশন</th></tr></thead>
+                            <tbody id="ordersTableBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- Customers Panel -->
-                <section id="panel-customers" class="hidden nxt-card p-6 space-y-4">
-                    <h3 class="font-bold text-lg">কাস্টমার লিস্ট</h3>
-                    <div class="table-wrap"><table class="w-full text-sm text-left min-w-[680px]"><thead class="bg-gray-50 text-xs text-ink-600"><tr><th class="p-3">নাম</th><th class="p-3">মোবাইল</th><th class="p-3">ঠিকানা</th><th class="p-3">অর্ডার</th><th class="p-3">মোট</th><th class="p-3">বাকি</th></tr></thead><tbody id="customersTableBody" class="divide-y divide-gray-100"></tbody></table></div>
+                <section id="panel-customers" class="hidden adm-card p-4 sm:p-6 space-y-4">
+                    <h3 class="font-bold text-base sm:text-lg text-navy-900">কাস্টমার লিস্ট</h3>
+                    <div class="table-wrap">
+                        <table class="w-full text-xs sm:text-sm text-left min-w-[640px]">
+                            <thead class="bg-slate-100 text-navy-900"><tr><th class="p-3">নাম</th><th class="p-3">মোবাইল</th><th class="p-3">ঠিকানা</th><th class="p-3">অর্ডার</th><th class="p-3">মোট</th><th class="p-3">বাকি</th></tr></thead>
+                            <tbody id="customersTableBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- Services Panel -->
-                <section id="panel-services" class="hidden nxt-card p-6 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h3 class="font-bold text-lg">সেবা ও ৮-ছবি / মূল্য এডিট</h3>
-                        <button id="addNewServiceBtn" type="button" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">+ নতুন সেবা</button>
+                <section id="panel-services" class="hidden adm-card p-4 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-base sm:text-lg text-navy-900">সেবা ও ৮-ছবি / মূল্য এডিট</h3>
+                        <button id="addNewServiceBtn" type="button" class="px-4 py-2 rounded-xl bg-royal-600 hover:bg-navy-900 text-white text-xs font-bold">+ নতুন সেবা</button>
                     </div>
                     <div id="adminServicesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
                 </section>
 
                 <!-- Team Panel -->
-                <section id="panel-team" class="hidden nxt-card p-6 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h3 class="font-bold text-lg">টিম প্রোফাইল (মিনিমাম ৫+)</h3>
-                        <button id="addTeamProfileBtn" type="button" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">+ প্রোফাইল</button>
+                <section id="panel-team" class="hidden adm-card p-4 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-base sm:text-lg text-navy-900">টিম প্রোফাইল</h3>
+                        <button id="addTeamProfileBtn" type="button" class="px-4 py-2 rounded-xl bg-royal-600 hover:bg-navy-900 text-white text-xs font-bold">+ প্রোফাইল</button>
                     </div>
                     <div id="adminTeamList" class="space-y-3"></div>
                 </section>
 
                 <!-- Settings Panel -->
                 <section id="panel-settings" class="hidden space-y-5">
-                    <form id="paymentSettingsForm" class="nxt-card p-6 space-y-4 text-sm">
-                        <h3 class="font-bold text-lg">পেমেন্ট একাউন্ট</h3>
+                    <form id="paymentSettingsForm" class="adm-card p-4 sm:p-6 space-y-4 text-xs sm:text-sm">
+                        <h3 class="font-bold text-base sm:text-lg text-navy-900">পেমেন্ট একাউন্ট</h3>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            <input type="text" id="payBkashNumber" placeholder="বিকাশ নাম্বার" class="px-3 py-2 rounded-xl border">
-                            <input type="text" id="payNagadNumber" placeholder="নগদ নাম্বার" class="px-3 py-2 rounded-xl border">
-                            <input type="text" id="payRocketNumber" placeholder="রকেট নাম্বার" class="px-3 py-2 rounded-xl border">
+                            <input type="text" id="payBkashNumber" placeholder="বিকাশ নাম্বার" class="px-3 py-2.5 rounded-xl border border-slate-300">
+                            <input type="text" id="payNagadNumber" placeholder="নগদ নাম্বার" class="px-3 py-2.5 rounded-xl border border-slate-300">
+                            <input type="text" id="payRocketNumber" placeholder="রকেট নাম্বার" class="px-3 py-2.5 rounded-xl border border-slate-300">
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <input type="text" id="payBankName" placeholder="ব্যাংকের নাম" class="px-3 py-2 rounded-xl border">
-                            <input type="text" id="payBankAccNo" placeholder="অ্যাকাউন্ট নম্বর" class="px-3 py-2 rounded-xl border">
-                            <input type="text" id="payBankBranch" placeholder="শাখা" class="px-3 py-2 rounded-xl border">
+                            <input type="text" id="payBankName" placeholder="ব্যাংকের নাম" class="px-3 py-2.5 rounded-xl border border-slate-300">
+                            <input type="text" id="payBankAccNo" placeholder="অ্যাকাউন্ট নম্বর" class="px-3 py-2.5 rounded-xl border border-slate-300">
+                            <input type="text" id="payBankBranch" placeholder="শাখা" class="px-3 py-2.5 rounded-xl border border-slate-300">
                         </div>
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white font-bold">সেভ করুন</button>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-royal-600 hover:bg-navy-900 text-white font-bold">সেভ করুন</button>
                     </form>
-                    <form id="pinChangeForm" class="nxt-card p-6 space-y-3 text-sm max-w-md">
-                        <h3 class="font-bold text-lg">PIN পরিবর্তন</h3>
-                        <input type="password" id="currentPinInput" required placeholder="বর্তমান PIN" class="w-full px-3 py-2 rounded-xl border">
-                        <input type="password" id="newPinInput" required minlength="4" placeholder="নতুন PIN" class="w-full px-3 py-2 rounded-xl border">
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-ink-900 text-white font-bold">আপডেট PIN</button>
+                    <form id="pinChangeForm" class="adm-card p-4 sm:p-6 space-y-3 text-xs sm:text-sm max-w-md">
+                        <h3 class="font-bold text-base sm:text-lg text-navy-900">PIN পরিবর্তন</h3>
+                        <input type="password" id="currentPinInput" required placeholder="বর্তমান PIN" class="w-full px-3 py-2.5 rounded-xl border border-slate-300">
+                        <input type="password" id="newPinInput" required minlength="4" placeholder="নতুন PIN" class="w-full px-3 py-2.5 rounded-xl border border-slate-300">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-royal-600 text-white font-bold">আপডেট PIN</button>
                     </form>
                 </section>
             </main>
@@ -311,42 +348,42 @@
     </div>
 
     <!-- A5 Cash Memo Modal + Print Host -->
-    <div id="memoModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
-            <div class="bg-ink-900 text-white px-5 py-3.5 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <span class="font-bold text-sm">A5 ক্যাশ মেমো</span>
-                    <select id="memoSlotSelect" class="px-2.5 py-1 rounded bg-gray-800 text-xs">
-                        <option value="top">Top Half</option>
-                        <option value="bottom">Bottom Half</option>
+    <div id="memoModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4 no-print">
+        <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto">
+            <div class="bg-navy-900 text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-10">
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <span class="font-bold text-xs sm:text-sm">A5 ক্যাশ মেমো</span>
+                    <select id="memoSlotSelect" class="px-2.5 py-1 rounded bg-navy-800 border border-slate-700 text-xs text-amber-300">
+                        <option value="top">উপরের হাফ (Top)</option>
+                        <option value="bottom">নিচের হাফ (Bottom)</option>
                     </select>
                 </div>
                 <div class="flex gap-2">
-                    <button id="printMemoBtn" type="button" class="px-3 py-1.5 rounded bg-brand-600 text-xs font-bold">Print / PDF</button>
-                    <button id="closeMemoModal" type="button" class="px-3 py-1.5 rounded bg-gray-700 text-xs font-bold">Close</button>
+                    <button id="printMemoBtn" type="button" class="px-3 py-1.5 rounded bg-amber-500 text-navy-950 text-xs font-bold">Print / PDF</button>
+                    <button id="closeMemoModal" type="button" class="px-3 py-1.5 rounded bg-navy-800 text-white text-xs font-bold">Close</button>
                 </div>
             </div>
-            <div id="memoModalPreview" class="p-5 bg-gray-50 overflow-x-auto"></div>
+            <div id="memoModalPreview" class="p-3 sm:p-5 bg-slate-100 overflow-x-auto"></div>
         </div>
     </div>
     <div id="memoPrintHost" class="hidden"></div>
 
     <!-- Service Editor Modal -->
-    <div id="serviceModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 no-print">
+    <div id="serviceModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4 no-print">
         <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-            <div class="bg-ink-900 text-white px-5 py-3.5 flex items-center justify-between">
+            <div class="bg-navy-900 text-white px-5 py-3.5 flex items-center justify-between">
                 <h3 id="serviceModalTitle" class="font-bold text-sm">সেবা এডিট</h3>
                 <button id="closeServiceModal" type="button"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <form id="serviceForm" class="p-5 space-y-3 text-sm">
+            <form id="serviceForm" class="p-4 sm:p-5 space-y-3 text-xs sm:text-sm">
                 <input type="hidden" id="srvId">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input type="text" id="srvName" required placeholder="সেবার নাম *" class="px-3 py-2 rounded-xl border">
-                    <input type="text" id="srvPrice" placeholder="মূল্য / রেট" class="px-3 py-2 rounded-xl border">
+                    <input type="text" id="srvName" required placeholder="সেবার নাম *" class="px-3 py-2 rounded-xl border border-slate-300">
+                    <input type="text" id="srvPrice" placeholder="মূল্য / রেট" class="px-3 py-2 rounded-xl border border-slate-300">
                 </div>
                 <div id="srvImagesInputs" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
                 <label class="flex items-center gap-2 text-xs font-bold"><input type="checkbox" id="srvVisible" checked> কাস্টমার পেজে দেখান</label>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 text-white font-bold">সেভ করুন</button>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-royal-600 hover:bg-navy-900 text-white font-bold">সেভ করুন</button>
             </form>
         </div>
     </div>
@@ -362,11 +399,28 @@
             return { total, paid, due: Math.max(0, total - paid) };
         };
 
+        function setSidebarOpen(open) {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebarBackdrop');
+            sb.classList.toggle('-translate-x-full', !open);
+            bd.classList.toggle('hidden', !open);
+        }
+
         function switchNav(key) {
-            document.querySelectorAll('.nxt-nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === key));
+            const labels = {
+                overview: 'ড্যাশবোর্ড',
+                requests: 'অর্ডার রিকোয়েস্ট',
+                invoice: 'ইনভয়েস তৈরি',
+                orders: 'ইনভয়েস লিস্ট',
+                customers: 'কাস্টমার লিস্ট',
+                services: 'সেবা ও ৮-ছবি',
+                team: 'টিম প্রোফাইল',
+                settings: 'পেমেন্ট ও PIN'
+            };
+            document.querySelectorAll('.adm-nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === key));
             document.querySelectorAll('[id^="panel-"]').forEach(p => p.classList.toggle('hidden', p.id !== `panel-${key}`));
-            document.getElementById('pageTitle').textContent = key === 'overview' ? 'Hi, Admin' : key.toUpperCase();
-            document.getElementById('sidebar').classList.add('-translate-x-full');
+            document.getElementById('pageTitle').textContent = labels[key] || 'ড্যাশবোর্ড';
+            setSidebarOpen(false);
         }
 
         function renderCharts() {
@@ -379,10 +433,10 @@
                 data: {
                     labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Current'],
                     datasets: [{
-                        label: 'Collected (৳)',
+                        label: 'জমা (৳)',
                         data: [0, 0, 0, 0, 0, paidSum],
-                        borderColor: '#16a34a',
-                        backgroundColor: 'rgba(22, 163, 74, 0.1)',
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.12)',
                         tension: 0.35,
                         fill: true
                     }]
@@ -396,13 +450,13 @@
             stChart = new Chart(document.getElementById('statusChart'), {
                 type: 'doughnut',
                 data: {
-                    labels: Object.keys(statusCounts).length ? Object.keys(statusCounts) : ['Paid', 'Due'],
+                    labels: Object.keys(statusCounts).length ? Object.keys(statusCounts) : ['জমা', 'বকেয়া'],
                     datasets: [{
                         data: Object.keys(statusCounts).length ? Object.values(statusCounts) : [paidSum || 1, dueSum || 0],
-                        backgroundColor: ['#16a34a', '#ef4444', '#f59e0b', '#111827']
+                        backgroundColor: ['#0f172a', '#2563eb', '#f59e0b', '#dc2626']
                     }]
                 },
-                options: { responsive: true, maintainAspectRatio: false, cutout: '68%' }
+                options: { responsive: true, maintainAspectRatio: false, cutout: '66%' }
             });
         }
 
@@ -412,10 +466,10 @@
                 return ov ? { ...d, ...ov } : d;
             });
             document.getElementById('showcaseServicesGrid').innerHTML = merged.slice(0, 6).map(s => `
-                <div class="border border-gray-100 rounded-2xl p-2.5 bg-white">
-                    <img src="${escapeHtml(s.images?.[0] || 'images/1-1.jpg')}" alt="${escapeHtml(s.name)}" class="w-full h-24 object-cover rounded-xl bg-gray-100 mb-2" onerror="this.onerror=null;this.src='images/social-1.jpg';">
-                    <p class="text-xs font-bold truncate">${escapeHtml(s.name)}</p>
-                    <p class="text-[11px] text-brand-600 font-semibold">${escapeHtml(s.price || 'আলোচনা সাপেক্ষে')}</p>
+                <div class="border border-slate-200 rounded-2xl p-2 bg-white min-w-0">
+                    <img src="${escapeHtml(s.images?.[0] || 'images/1-1.jpg')}" alt="${escapeHtml(s.name)}" class="w-full h-20 sm:h-24 object-cover rounded-xl bg-slate-100 mb-1.5" onerror="this.onerror=null;this.src='images/social-1.jpg';">
+                    <p class="text-[11px] sm:text-xs font-bold text-navy-900 truncate">${escapeHtml(s.name)}</p>
+                    <p class="text-[10px] sm:text-[11px] text-royal-600 font-semibold truncate">${escapeHtml(s.price || 'আলোচনা সাপেক্ষে')}</p>
                 </div>
             `).join('');
         }
@@ -432,12 +486,12 @@
 
         function addInvoiceItemRow(name = '', qty = '১', amt = 0) {
             const row = document.createElement('div');
-            row.className = 'grid grid-cols-12 gap-2';
+            row.className = 'grid grid-cols-1 sm:grid-cols-12 gap-2';
             row.innerHTML = `
-                <input type="text" class="item-name col-span-6 px-3 py-2 rounded-xl border" value="${escapeHtml(name)}" placeholder="আইটেম">
-                <input type="text" class="item-qty col-span-2 px-3 py-2 rounded-xl border" value="${escapeHtml(qty)}" placeholder="পরিমাণ">
-                <input type="number" min="0" class="item-amount col-span-3 px-3 py-2 rounded-xl border font-bold" value="${Number(amt || 0)}">
-                <button type="button" class="remove-item col-span-1 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">X</button>
+                <input type="text" class="item-name sm:col-span-6 px-3 py-2 rounded-xl border border-slate-300" value="${escapeHtml(name)}" placeholder="আইটেম">
+                <input type="text" class="item-qty sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300" value="${escapeHtml(qty)}" placeholder="পরিমাণ">
+                <input type="number" min="0" class="item-amount sm:col-span-3 px-3 py-2 rounded-xl border border-slate-300 font-bold" value="${Number(amt || 0)}">
+                <button type="button" class="remove-item sm:col-span-1 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">X</button>
             `;
             row.querySelectorAll('input').forEach(i => i.addEventListener('input', recalcInvoice));
             row.querySelector('.remove-item').addEventListener('click', () => { row.remove(); recalcInvoice(); });
@@ -460,18 +514,18 @@
                 const t = calcTotals(o);
                 const itemsText = Array.isArray(o.items) ? o.items.map(x => x.name).join(', ') : (o.product || '');
                 return `<tr>
-                    <td class="p-3 font-bold">${escapeHtml(o.invoiceNo)}</td>
-                    <td class="p-3">${escapeHtml(o.customerName || '')}<br><span class="text-xs text-ink-400">${escapeHtml(o.phone || '')}</span></td>
+                    <td class="p-3 font-bold text-navy-900">${escapeHtml(o.invoiceNo)}</td>
+                    <td class="p-3">${escapeHtml(o.customerName || '')}<br><span class="text-xs text-slate-500">${escapeHtml(o.phone || '')}</span></td>
                     <td class="p-3 max-w-[180px] truncate">${escapeHtml(itemsText)}</td>
                     <td class="p-3 font-bold">${formatBDT(t.total)}</td>
-                    <td class="p-3 font-bold ${t.due === 0 ? 'text-brand-600' : 'text-rose-600'}">${t.due === 0 ? 'PAID' : formatBDT(t.due)}</td>
+                    <td class="p-3 font-bold ${t.due === 0 ? 'text-emerald-600' : 'text-rose-600'}">${t.due === 0 ? 'PAID' : formatBDT(t.due)}</td>
                     <td class="p-3 text-xs">${escapeHtml(o.status || '')}</td>
-                    <td class="p-3 text-right space-x-1 whitespace-nowrap">
-                        <button type="button" data-memo="${idx}" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Memo</button>
-                        <button type="button" data-pay="${idx}" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold">+ জমা</button>
+                    <td class="p-3 text-right whitespace-nowrap space-x-1">
+                        <button type="button" data-memo="${idx}" class="px-2.5 py-1 rounded-lg bg-amber-400 text-navy-950 text-xs font-bold">Memo</button>
+                        <button type="button" data-pay="${idx}" class="px-2.5 py-1 rounded-lg bg-royal-600 text-white text-xs font-bold">+ জমা</button>
                     </td>
                 </tr>`;
-            }).join('') || '<tr><td colspan="7" class="p-6 text-center text-ink-400">কোনো ইনভয়েস নেই</td></tr>';
+            }).join('') || '<tr><td colspan="7" class="p-6 text-center text-slate-400">কোনো ইনভয়েস নেই</td></tr>';
 
             document.querySelectorAll('[data-memo]').forEach(b => b.addEventListener('click', () => openMemo(orders[Number(b.dataset.memo)])));
             document.querySelectorAll('[data-pay]').forEach(b => b.addEventListener('click', async () => {
@@ -491,11 +545,11 @@
             const t = calcTotals(order);
             const rows = (order.items || []).map((it, i) => `<tr><td style="border:1px solid #cbd5e1;padding:4px;">${i+1}</td><td style="border:1px solid #cbd5e1;padding:4px;">${escapeHtml(it.name)}</td><td style="border:1px solid #cbd5e1;padding:4px;">${escapeHtml(it.qty)}</td><td style="border:1px solid #cbd5e1;padding:4px;text-align:right;">${formatBDT(it.amount)}</td></tr>`).join('');
             const html = `<div id="cashMemoA5" class="cash-memo-a5 slot-${slot}">
-                <div style="display:flex;justify-content:space-between;border-bottom:2px solid #111827;padding-bottom:6px;margin-bottom:8px;">
+                <div style="display:flex;justify-content:space-between;border-bottom:2px solid #0f172a;padding-bottom:6px;margin-bottom:8px;">
                     <div><strong>ভূইয়া অফসেট প্রিন্টিং প্রেস</strong><div style="font-size:11px;">BIDC More, Palash, Narsingdi | +880 1725 324 370</div></div>
                     <div style="font-size:12px;text-align:right;"><div>মেমো: ${escapeHtml(order.invoiceNo)}</div><div>তারিখ: ${escapeHtml(order.date || '')}</div></div>
                 </div>
-                <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px;"><thead><tr style="background:#f3f4f6;"><th>#</th><th>বিবরণ</th><th>পরিমাণ</th><th>টাকা</th></tr></thead><tbody>${rows}</tbody></table>
+                <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px;"><thead><tr style="background:#f1f5f9;"><th>#</th><th>বিবরণ</th><th>পরিমাণ</th><th>টাকা</th></tr></thead><tbody>${rows}</tbody></table>
                 <div style="display:flex;justify-content:space-between;font-size:12px;">
                     <div>কথায়: ${escapeHtml(numberToBanglaWords(t.total))}</div>
                     <div>মোট: <strong>${formatBDT(t.total)}</strong> | জমা: <strong>${formatBDT(t.paid)}</strong> | বাকি: <strong>${formatBDT(t.due)}</strong></div>
@@ -511,7 +565,7 @@
             orders = loadLocal(BOPP_STORAGE.ORDERS, []);
             requests = loadLocal(BOPP_STORAGE.REQUESTS, []);
             services = loadLocal(BOPP_STORAGE.SERVICES, []);
-            teamProfiles = getTeamProfilesData();
+            teamProfiles = typeof getTeamProfilesData === 'function' ? getTeamProfilesData() : [];
             try {
                 const r = await boppApiGet('all');
                 if (r?.ok) {
@@ -531,7 +585,8 @@
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('pinForm').addEventListener('submit', (e) => {
                 e.preventDefault();
-                if (document.getElementById('pinInput').value.trim() === getAdminPin()) {
+                const validPin = typeof getAdminPin === 'function' ? getAdminPin() : BOPP_ADMIN_PIN;
+                if (document.getElementById('pinInput').value.trim() === validPin) {
                     document.getElementById('pinGate').classList.add('hidden');
                     document.getElementById('adminShell').classList.remove('hidden');
                     loadData();
@@ -542,9 +597,10 @@
                 document.getElementById('pinGate').classList.remove('hidden');
                 document.getElementById('pinInput').value = '';
             });
-            document.querySelectorAll('.nxt-nav-item').forEach(b => b.addEventListener('click', () => switchNav(b.dataset.nav)));
-            document.getElementById('openSidebarBtn').addEventListener('click', () => document.getElementById('sidebar').classList.remove('-translate-x-full'));
-            document.getElementById('closeSidebarBtn').addEventListener('click', () => document.getElementById('sidebar').classList.add('-translate-x-full'));
+            document.querySelectorAll('.adm-nav-item').forEach(b => b.addEventListener('click', () => switchNav(b.dataset.nav)));
+            document.getElementById('openSidebarBtn').addEventListener('click', () => setSidebarOpen(true));
+            document.getElementById('closeSidebarBtn').addEventListener('click', () => setSidebarOpen(false));
+            document.getElementById('sidebarBackdrop').addEventListener('click', () => setSidebarOpen(false));
             document.getElementById('globalSearchInput').addEventListener('input', (e) => { switchNav('orders'); renderOrders(e.target.value); });
             document.getElementById('addItemRowBtn').addEventListener('click', () => addInvoiceItemRow('', '১', 0));
             document.getElementById('invAdvance').addEventListener('input', recalcInvoice);
